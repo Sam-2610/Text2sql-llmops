@@ -1,12 +1,15 @@
 from llmops.evaluation.run_eval import evaluate
 
 N = None
+SANITY_EXPERIMENT = "text2sql-sanity"   # keeps test runs out of the real experiment
 
 oracle = lambda ex: ex["sql"]       # returns the gold answer -> should score ~100%
 broken = lambda ex: "SELECT 1"      # nonsense -> should score ~0%
 
-oracle_metrics = evaluate(oracle, N, "sanity-oracle", tags={"type": "sanity"})
-broken_metrics = evaluate(broken, N, "sanity-broken", tags={"type": "sanity"})
+oracle_metrics = evaluate(oracle, N, "sanity-oracle",
+                          tags={"type": "sanity"}, experiment=SANITY_EXPERIMENT)
+broken_metrics = evaluate(broken, N, "sanity-broken",
+                          tags={"type": "sanity"}, experiment=SANITY_EXPERIMENT)
 
 print("oracle:", oracle_metrics)
 print("broken:", broken_metrics)
