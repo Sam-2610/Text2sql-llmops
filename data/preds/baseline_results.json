@@ -1,0 +1,1356 @@
+{
+  "raw": [
+    "SELECT budget_allocation FROM public_facilities WHERE state = 'California' ORDER BY budget_allocation DESC LIMIT 2;",
+    "SELECT SUM(quantity) FROM Inventory WHERE is_organic = 1;",
+    "SELECT COUNT(*) FROM maritime_law_compliance WHERE region = 'Caribbean' AND compliant = FALSE;",
+    "SELECT MAX(end_year - start_year) FROM restoration",
+    "SELECT Attendees FROM Events WHERE City = 'New York City';",
+    "SELECT COUNT(*) FROM transactions WHERE region = 'EMEA' AND transaction_date >= DATE('now', '-3 months')",
+    "SELECT COUNT(*) FROM bus_trips WHERE city = 'London' AND has_bike_rack = TRUE;",
+    "SELECT AVG(consumer_rating) FROM product_info WHERE is_cruelty_free = 1 AND source_country = 'IN'",
+    "SELECT SUM(amount) FROM grants WHERE institution_type = 'Minority Serving Institution' AND year = 2021;",
+    "SELECT AVG(Budget) FROM Accessible_Tech_Projects WHERE Location = 'Africa'",
+    "SELECT MIN property_tax FROM co_ownership WHERE city = 'New York';",
+    "SELECT month, SUM(usage) FROM customer_water_usage WHERE customer_id = 5 GROUP BY month;",
+    "SELECT MAX(SpaceMissions) FROM Astronauts WHERE Nationality = 'Japan'",
+    "SELECT tech_name, capabilities FROM military_tech WHERE region = 'North America';",
+    "SELECT max_age FROM habitats WHERE animal_type = 'koala' AND name = 'australia';",
+    "SELECT COUNT(*) FROM Arctic_Marine_Species WHERE is_affected_by_pollution = true",
+    "SELECT name FROM researchers WHERE affiliation = 'University of Anchorage';",
+    "SELECT projects FROM military_innovation WHERE year = 2019;",
+    "SELECT supplier FROM StoreSuppliers WHERE store = 'Organic Foods'",
+    "SELECT AVG(Price / SquareFootage) FROM Sydney_Properties WHERE Year > 2015",
+    "SELECT SUM(amount) FROM climate_finance WHERE region = 'South America' AND sector = 'Adaptation';",
+    "SELECT COUNT(*) FROM healthcare_facilities WHERE org_location = 'Africa' AND org_category = 'Community-based'",
+    "SELECT MIN(price) FROM skincare_sales WHERE is_cruelty_free = 1 AND country = 'Italy'",
+    "SELECT COUNT(*) FROM accounts WHERE risk_level = 'high' AND region = 'Asia-Pacific' AND balance > 100000.00",
+    "SELECT COUNT(id) FROM Awards WHERE director_gender = 'female'",
+    "SELECT AVG(price) FROM textile_sourcing WHERE material = 'cotton' AND country = 'United States'",
+    "SELECT SUM(weight) FROM inventory WHERE dispensary = 'Dispensary C' AND product = 'Cannabis' AND sold = FALSE;",
+    "SELECT COUNT(*) FROM company WHERE industry = 'Technology' AND founder_gender = 'Non-binary';",
+    "SELECT num_plants FROM treatment_plants WHERE state IN ('California', 'Texas')",
+    "SELECT AVG(T1.weight) FROM LunchMenu AS T1 INNER JOIN LunchMenu AS T2 ON T1.menu_item = T2.menu_item WHERE T1.dish_type = 'vegetarian'",
+    "SELECT DISTINCT event_type FROM Events WHERE funding_source = 'Government'",
+    "SELECT COUNT(*) FROM policies WHERE driver_risk = 'High-Risk'",
+    "SELECT COUNT(*) FROM vessels;",
+    "SELECT Name FROM Employees WHERE Role = 'Safety Officer' AND Department IN ('Production', 'Research');",
+    "SELECT MAX year FROM deep_sea_exploration;",
+    "SELECT production_count FROM production WHERE well_id = 'E05'",
+    "SELECT COUNT(*) FROM Missions WHERE agency = 'AgencyX' AND success = TRUE;",
+    "SELECT * FROM yearly_donations",
+    "SELECT SUM(area) FROM TemperateForests WHERE region = 'Temperate Forests' AND management_status = 'sustainable'",
+    "SELECT Name, Type FROM Bridges WHERE State = 'California';",
+    "SELECT MIN(fare) FROM Routes WHERE region = 'north' AND wheelchair_accessible = TRUE;",
+    "SELECT AVG(LengthOfStay) FROM Visitors WHERE Region = 'Asia-Pacific' AND IsReturning = TRUE;",
+    "SELECT COUNT(*) FROM open_data WHERE country IN ('France', 'Germany') AND year = 2020;",
+    "SELECT COUNT(*) FROM infrastructure_projects WHERE location = 'Mexico' AND sector = 'Energy' AND project_name LIKE '%Rural%' AND start_date >= '2010-01-01'",
+    "SELECT MIN(min_depth) FROM marine_protected_areas WHERE region = 'Pacific'",
+    "SELECT SUM(mass) FROM exoplanets WHERE atmosphere = 1;",
+    "SELECT AVG(avg_attendance) FROM concerts WHERE genre = 'Jazz';",
+    "SELECT DISTINCT country FROM oil_rigs WHERE status = 'active';",
+    "SELECT SUM(num_initiatives) FROM sustainable_tourism_initiatives WHERE country IN ('Argentina', 'Colombia', 'Peru') AND year = 2021;",
+    "SELECT country FROM gaming_vr ORDER BY adoption_rate DESC LIMIT 1",
+    "SELECT T1.PortName, SUM(T2.Weight) FROM PORTS AS T1 INNER JOIN CARGO_HANDLING AS T2 ON T1.ID = T2.PortID WHERE T2.CargoType = 'Fruit'",
+    "SELECT region, SUM(efforts) AS total_efforts\nFROM conservation_efforts\nWHERE sector != 'urban' AND year = 2021\nGROUP BY region\nORDER BY total_efforts DESC\nLIMIT 3;",
+    "SELECT emp_id, SUM(training_hours) AS total_training_hours FROM trainings GROUP BY emp_id ORDER BY total_training_hours DESC LIMIT 5",
+    "SELECT Continent, MAX(CO2EmissionsReduction) AS MaxReduction, COUNT(HotelID) AS NumHotels \nFROM Hotels \nGROUP BY Continent",
+    "SELECT AVG(Score) AS AverageScore, Year FROM HealthcareAccessScore WHERE Area = 'Urban' GROUP BY Year",
+    "SELECT country, SUM(cost) FROM satellites GROUP BY country;",
+    "SELECT region, (SUM(CASE WHEN category = 'Education' THEN amount ELSE 0 END) / SUM(amount)) * 100 FROM humanitarian_aid GROUP BY region",
+    "SELECT District, MAX(CASE WHEN CrimeType = 'Theft' THEN 1 ELSE 0 END) AS MostCommonTheft, \n       MAX(CASE WHEN CrimeType = 'Assault' THEN 1 ELSE 0 END) AS MostCommonAssault, \n       MAX(CASE WHEN CrimeType = 'Vandalism' THEN 1 ELSE 0 END) AS MostCommonVandalism \nFROM Crimes \nGROUP BY District",
+    "SELECT COUNT(*) FROM user_bookings AS T1 INNER JOIN user_profiles AS T2 ON T1.user_id = T2.user_id WHERE T2.region = 'Asia' AND T1.tour_id = 1",
+    "SELECT AVG(price) AS average_price, region FROM carbon_prices GROUP BY region",
+    "SELECT region, COUNT(*) FROM mobile_subscribers GROUP BY region;",
+    "SELECT program_name, AVG(donation_amount) AS average_donation, COUNT(donation_id) AS total_donations FROM donations GROUP BY program_id",
+    "SELECT type, MAX(temperature) AS max_temperature FROM crop GROUP BY type;",
+    "SELECT \n    worker_id, \n    region, \n    year, \n    COUNT(CASE WHEN metric1 THEN 1 END) AS metric1_met, \n    COUNT(CASE WHEN metric2 THEN 1 END) AS metric2_met, \n    COUNT(CASE WHEN metric3 THEN 1 END) AS metric3_met, \n    (COUNT(CASE WHEN metric1 THEN 1 END) + COUNT(CASE WHEN metric2 THEN 1 END) + COUNT(CASE WHEN metric3 THEN 1 END)) / COUNT(*) * 100 AS percentage_met\nFROM \n    health_equity_metrics_worker\nWHERE \n    region = 'West'\nGROUP BY \n    worker_id, \n    region, \n    year",
+    "SELECT MAX(funding_amount) FROM funding WHERE industry = 'Biotech'",
+    "SELECT team_name, SUM(points) FROM points WHERE season = '2021' GROUP BY team_name",
+    "SELECT SUM(amount) AS total_donation \nFROM donation \nWHERE EXTRACT(MONTH FROM donation_date) = 1 \nAND EXTRACT(YEAR FROM donation_date) = 2022 \nAND pid IN (SELECT pid FROM program);",
+    "SELECT country, COUNT(mine_id) AS num_employees FROM mine GROUP BY country",
+    "SELECT country, establishment_year, SUM(area) FROM timber_production_2 GROUP BY country, establishment_year",
+    "SELECT SUM(amount) FROM sales WHERE vendor_id IN (SELECT vendor_id FROM vendors WHERE region = 'Midwest');",
+    "SELECT name, department, expenditures, sales, (sales - sales_2017) AS sales_growth\nFROM (\n    SELECT name, department, expenditures, sales, sales_2017,\n    ROW_NUMBER() OVER (ORDER BY expenditures DESC) AS r,\n    ROW_NUMBER() OVER (PARTITION BY department ORDER BY (sales - sales_2017) DESC) AS sales_growth_r\n    FROM (\n        SELECT name, department, expenditures, sales, sales - LAG(sales) OVER (PARTITION BY name ORDER BY year) AS sales_2017\n        FROM companies\n        WHERE department = 'Oncology' AND company_location != 'North America'\n    ) AS subquery\n    WHERE sales_2017 IS NOT NULL\n) AS subquery_2\nWHERE r = 1 AND sales_growth_r = 1\nORDER BY r, sales_growth_r",
+    "SELECT country, product_count FROM cruelty_free_products WHERE cruelty_free = true;",
+    "SELECT tour_id, age_group, COUNT(*) AS count FROM virtual_tour_users GROUP BY tour_id, age_group",
+    "SELECT city, COUNT(game_id) FROM games GROUP BY city",
+    "SELECT state, SUM(length) FROM Highways GROUP BY state;",
+    "SELECT AVG(Quantity) AS AverageQuantity, BrandName FROM Brands WHERE BrandName != 'BrandA' AND Material IN ('Organic Cotton', 'Organic Polyester', 'Tencel', 'Recycled Polyester') GROUP BY BrandName",
+    "SELECT AVG(salary) FROM employees WHERE factory_id IN (SELECT factory_id FROM factories WHERE certified = TRUE)",
+    "SELECT AVG(Water_Consumption) FROM Household_Water_Usage WHERE City = 'Mumbai' AND Year IN (2018, 2019);",
+    "SELECT T1.name, COUNT(T2.training_id) FROM mental_health_parity_officers AS T1 INNER JOIN trainings_conducted AS T2 ON T1.officer_id = T2.officer_id GROUP BY T1.name",
+    "SELECT COUNT(*) FROM hotels WHERE country = 'Canada' AND hotel_id IN (SELECT hotel_id FROM eco_hotels WHERE is_eco = 1);",
+    "SELECT state, COUNT(*) FROM union_members GROUP BY state",
+    "SELECT T1.division_name, COUNT(T2.equipment_name) FROM division AS T1 INNER JOIN equipment AS T2 ON T1.division_id = T2.division_id GROUP BY T1.division_name",
+    "SELECT country, AVG(refugees_helped) FROM disasters GROUP BY country;",
+    "SELECT \n    JobTitle, \n    Region, \n    AVG(CASE WHEN CompletedDiversityTraining THEN Salary ELSE 0 END) AS AverageSalaryWithTraining,\n    AVG(CASE WHEN NOT CompletedDiversityTraining THEN Salary ELSE 0 END) AS AverageSalaryWithoutTraining",
+    "SELECT \n    construction_year, \n    AVG(CASE WHEN location = 'Pacific Northwest' THEN 1 ELSE 0 END) AS avg_bridges_per_year, \n    SUM(CASE WHEN location = 'Pacific Northwest' THEN cost ELSE 0 END) AS total_cost",
+    "SELECT AVG(performance_score) AS average_performance, game_genre FROM game_genre_performance GROUP BY game_genre",
+    "SELECT artist_name FROM songs WHERE genre = 'R&B' GROUP BY artist_name ORDER BY COUNT(song_id) DESC LIMIT 2",
+    "SELECT COUNT(*) FROM companies AS T1 INNER JOIN founders AS T2 ON T1.id = T2.company_id WHERE T1.industry = 'Green Technology' AND (T2.ethnicity = 'BIPOC' OR T1.funding_round = 'Series B' OR T1.funding_round = 'Series C')",
+    "SELECT state, COUNT(*) \nFROM schools \nWHERE state IN ('California', 'Texas') \nGROUP BY state",
+    "SELECT state, COUNT(*) AS num_hospitals FROM hospitals GROUP BY state ORDER BY num_hospitals DESC",
+    "SELECT login_country, COUNT(*) FROM unsuccessful_logins WHERE system_target = 'S009' GROUP BY login_country",
+    "SELECT AVG(stocking_density) AS average_density, farm_type FROM freshwater_farms WHERE stocking_density > 1000 GROUP BY farm_type",
+    "SELECT region, SUM(capacity) AS total_capacity FROM LandfillCapacityEurope WHERE year = 2021 GROUP BY region;",
+    "SELECT MAX(age) FROM Visitors WHERE exhibition_id = 5;",
+    "SELECT SUM(ticket_price * tickets_sold) FROM concerts WHERE artist_name = 'BTS'",
+    "SELECT C.country, B.budget, C.peacekeeping_operation FROM Budget B JOIN Countries C ON B.country = C.country",
+    "SELECT country_of_origin, SUM(retail_price) FROM products WHERE country_of_origin IN ('India', 'France') GROUP BY country_of_origin;",
+    "SELECT country FROM vaccinations WHERE num_children_unvaccinated = ( SELECT MAX(num_children_unvaccinated) FROM vaccinations );",
+    "SELECT MAX(SafetyScore) FROM ChemicalProducts WHERE Region = 'Asia'",
+    "SELECT SUM(quantity) FROM inventory WHERE supplier_id IN (SELECT supplier_id FROM suppliers WHERE location = 'Local')",
+    "SELECT name FROM Spacecraft ORDER BY mass DESC LIMIT 1",
+    "SELECT plant_name, safety_violation_cost FROM chemical_plants WHERE country = 'Japan' ORDER BY safety_violation_cost DESC LIMIT 2",
+    "SELECT \n    product_category, \n    state, \n    ROUND(sales / GREATEST(sales, 1), 2) * 100 AS percentage_of_sales\nFROM \n    sales",
+    "SELECT COUNT(T1.VisitorID) FROM Visitors AS T1 INNER JOIN VisitorSpending AS T2 ON T1.VisitorID = T2.VisitorID INNER JOIN Events AS T3 ON T2.EventID = T3.EventID WHERE T1.Gender = 'Male' AND T3.EventCategory = 'Art' AND T2.Spending > 100",
+    "SELECT COUNT(*) FROM innovation_region AS tr INNER JOIN innovation AS i ON tr.innovation_id = i.id INNER JOIN region AS r ON tr.region_id = r.id WHERE r.region = 'Africa' AND i.year > 2016",
+    "SELECT AVG(sc.id) FROM smart_contracts sc JOIN developers d ON sc.developer_id = d.id WHERE d.country = 'South Africa'",
+    "SELECT COUNT(DISTINCT ArtistID) FROM ArtistGenre2 WHERE Genre IN ('Pop', 'Hip Hop');",
+    "SELECT menu_category FROM menu_engineering WHERE daily_revenue > (SELECT AVG(daily_revenue) FROM menu_engineering)",
+    "SELECT CAST(SUM(CASE WHEN Gender = 'Female' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(CASE WHEN Department = 'Mining' THEN 1 ELSE 0 END) FROM Employees",
+    "SELECT T1.product_name, T2.certification_name FROM product_labor_certifications AS T1 INNER JOIN labor_certifications AS T2 ON T1.certification_id = T2.certification_id",
+    "SELECT COUNT(DISTINCT id) FROM Donors WHERE first_donation_date BETWEEN '2020-01-01' AND '2020-12-31' AND last_donation_date = '2020-12-31'",
+    "SELECT \n    innovation_score,\n    measurement_date,\n    RANK() OVER (ORDER BY innovation_score DESC) AS ranking,\n    DENSE_RANK() OVER (ORDER BY innovation_score DESC) AS dense_rank,\n    PERCENT_RANK() OVER (ORDER BY innovation_score DESC) AS percent_rank\nFROM \n    innovation_scores\nWHERE \n    chemical_id = 103",
+    "SELECT contributor, recycling_rate\nFROM waste_contributors\nORDER BY recycling_rate\nLIMIT 3;",
+    "SELECT Contract_Name, Value FROM Defense_Contracts ORDER BY Value DESC LIMIT 1",
+    "SELECT id, title, description, agency, date FROM national_security WHERE agency = 'Russian Government' ORDER BY date",
+    "SELECT AVG(views) FROM movies WHERE country IN ('South Korea', 'Japan')",
+    "SELECT AVG(age) FROM clinic_a WHERE therapy_received = TRUE UNION SELECT AVG(age) FROM clinic_b WHERE therapy_received = TRUE",
+    "SELECT COUNT(*) FROM Cases WHERE AttorneyID = 2",
+    "SELECT \n    COALESCE(SUM(CASE WHEN country = 'Indonesia' THEN 1 ELSE 0 END), 0) / \n    COALESCE(SUM(CASE WHEN country = 'Indonesia' THEN 1 ELSE 0 END) + \n    COALESCE(SUM(CASE WHEN country = 'Argentina' THEN 1 ELSE 0 END), 0)) * 100 AS \"Indonesia\" , \n    COALESCE(SUM(CASE WHEN country = 'Argentina' THEN 1 ELSE 0 END) / \n    COALESCE(SUM(CASE WHEN country = 'Argentina' THEN 1 ELSE 0 END) + \n    COALESCE(SUM(CASE WHEN country = 'Indonesia' THEN 1 ELSE 0 END), 0)) * 100 AS \"Argentina\"",
+    "SELECT AVG(goals_conceded / games_played) AS average_goals_conceded FROM teams WHERE league = 'English Premier League' ORDER BY goals_conceded DESC LIMIT 5",
+    "SELECT * FROM posts WHERE category = 'sports' AND likes = (SELECT MAX(likes) - 2 FROM posts WHERE category = 'sports')",
+    "SELECT T2.name FROM Factory_Products AS T1 INNER JOIN Factories AS T2 ON T1.factory_id = T2.id GROUP BY T2.id ORDER BY COUNT(T1.id) LIMIT 1",
+    "SELECT COUNT(CASE WHEN T1.name = 'Female' THEN T1.id END) AS female_count, \n       COUNT(CASE WHEN T1.name = 'Male' THEN T1.id END) AS male_count, \n       COUNT(CASE WHEN T1.name = 'Non-binary' THEN T1.id END) AS non_binary_count \nFROM Faculty T1 \nJOIN Department T2 ON T1.department_id = T2.id \nWHERE T2.name = 'Mathematics';",
+    "SELECT AVG(DanceAge) AS AverageDanceAge, CountryName FROM Dances GROUP BY CountryID",
+    "SELECT viewers FROM TV_Shows WHERE region = 'Canada' AND year = 2022 AND rating > 8.5",
+    "SELECT title, filing_date FROM patent WHERE company_id = 1;",
+    "SELECT restaurant_name, (revenue - LAG(revenue) OVER (ORDER BY year)) AS year_over_year_growth FROM restaurants",
+    "SELECT \n    RouteType, \n    Date, \n    SUM(Fare * PassengerCount) AS TotalRevenue\nFROM \n    PassengerCounts\nJOIN \n    Fares ON PassengerCounts.RouteID = Fares.RouteID\nGROUP BY \n    RouteType, \n    Date",
+    "SELECT COUNT(DISTINCT VendorID) FROM VendorLocation WHERE Location = 'Downtown' AND VendorID IN (SELECT VendorID FROM MenuItems WHERE GlutenFree = 'Yes')",
+    "SELECT AVG(age) FROM attendees WHERE event_id IN (SELECT id FROM events WHERE type = 'Workshop') AND event_id IN (SELECT id FROM events WHERE name LIKE 'Family Workshop%'",
+    "SELECT Region, (Count AS COUNT) / SUM(Count) AS Ratio \nFROM HealthWorkers \nGROUP BY Region",
+    "SELECT T1.supplier_name FROM Suppliers AS T1 INNER JOIN Supplies AS T2 ON T1.supplier_id = T2.supplier_id INNER JOIN Manufacturers AS T3 ON T2.manufacturer_id = T3.manufacturer_id WHERE T1.region = 'Asia-Pacific' AND T3.region = 'North America'",
+    "SELECT author_id, region_id, COUNT(*) FROM articles GROUP BY author_id, region_id",
+    "SELECT country, COUNT(device_id) AS num_devices, COUNT(device_id) + SUM(CASE WHEN device_type = 'Soil Sensor' THEN 1 ELSE 0 END) + SUM(CASE WHEN device_type = 'Temperature Sensor' THEN 1 ELSE 0 END) + SUM(CASE WHEN device_type = 'Humidity Sensor' THEN 1 ELSE 0 END) + SUM(CASE WHEN device_type = 'Precision Sprayer' THEN 1 ELSE 0 END) AS total_devices FROM device_country GROUP BY country",
+    "SELECT s.* \nFROM species s \nJOIN protected_areas pa ON s.protected_area_id = pa.id \nWHERE s.growth_rate > (SELECT AVG(growth_rate) FROM species WHERE protected_area_id IN (SELECT id FROM protected_areas))",
+    "SELECT VesselName FROM VesselArrivals WHERE ArrivalPort = 'Busan' ORDER BY AverageSpeed DESC LIMIT 1",
+    "SELECT SUM(grant_amount) FROM research_grants WHERE department_id = 1 AND grant_year IN (2021, 2022)",
+    "SELECT AVG(days_to_completion) AS avg_days_indigenous, AVG(days_to_completion) AS avg_days_non_indigenous \nFROM canada_criminal_trials \nUNION ALL \nSELECT AVG(days_to_completion) AS avg_days_indigenous, AVG(days_to_completion) AS avg_days_non_indigenous \nFROM nz_criminal_trials",
+    "SELECT facility_id, AVG(waste_amount) AS moving_average \nFROM facility_waste \nWHERE date >= DATE('now', '-6 months') \nGROUP BY facility_id",
+    "SELECT continent, AVG(CASE WHEN dataset = 'datasetD' THEN satisfaction ELSE 0 END) - AVG(CASE WHEN dataset = 'datasetC' THEN satisfaction ELSE 0 END) AS avg_diff FROM models GROUP BY continent",
+    "SELECT \n  crop, \n  SUM(yield) / (SELECT SUM(yield) FROM crop_distribution) * 100 AS percentage \nFROM \n  crop_distribution \nGROUP BY \n  crop",
+    "SELECT State, COUNT(CASE WHEN Disease = 'Measles' THEN 1 ELSE NULL END) / COUNT(*), \n       (COUNT(CASE WHEN Disease = 'Measles' AND Vaccinated = 'Yes' THEN 1 ELSE NULL END) / \n        COUNT(CASE WHEN Disease = 'Measles' THEN 1 ELSE NULL END)) * 100 \nFROM Patients \nGROUP BY State",
+    "SELECT country, COUNT(*) \nFROM patients \nWHERE patient_id IN (SELECT patient_id FROM medications) \nUNION \nSELECT country, COUNT(*) \nFROM patients \nWHERE patient_id IN (SELECT patient_id FROM therapy_sessions) \nGROUP BY country",
+    "SELECT MAX(yield_mt_ha) FROM urban_crops",
+    "SELECT name, total_donation FROM donors ORDER BY total_donation ASC LIMIT 2;",
+    "SELECT data_usage FROM subscribers WHERE region = 'west' ORDER BY data_usage DESC LIMIT 5;",
+    "SELECT COUNT(*) FROM Events WHERE num_attendees > (SELECT AVG(num_attendees) FROM Events)",
+    "SELECT tech, specs, update_date, specs AS previous_specs \nFROM military_tech \nWHERE update_date > DATE('now', '-1 year')",
+    "SELECT Region, COUNT(Service) AS ServiceCount, DENSE_RANK() OVER (ORDER BY COUNT(Service) DESC) AS ServiceRank FROM HealthcareServices GROUP BY Region",
+    "SELECT CAST(SUM(CASE WHEN GamePreference = 'fighting' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(PlayerID) FROM PlayerGamePreferences"
+  ],
+  "details": [
+    {
+      "question": "What are the budget allocations for the top 2 most expensive public facilities in the state of California?",
+      "group": "easy",
+      "gold": "SELECT name, budget_allocation FROM public_facilities WHERE state = 'California' ORDER BY budget_allocation DESC LIMIT 2;",
+      "pred": "SELECT budget_allocation FROM public_facilities WHERE state = 'California' ORDER BY budget_allocation DESC LIMIT 2",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the total quantity of organic ingredients in the inventory?",
+      "group": "easy",
+      "gold": "SELECT SUM(quantity) FROM Inventory WHERE is_organic = true;",
+      "pred": "SELECT SUM(quantity) FROM Inventory WHERE is_organic = 1",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "How many countries are non-compliant with maritime law in the Caribbean region?",
+      "group": "easy",
+      "gold": "SELECT COUNT(*) FROM maritime_law_compliance WHERE region = 'Caribbean' AND compliant = FALSE;",
+      "pred": "SELECT COUNT(*) FROM maritime_law_compliance WHERE region = 'Caribbean' AND compliant = FALSE",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the maximum number of years a heritage site has been closed for restoration?",
+      "group": "easy",
+      "gold": "SELECT MAX(end_year - start_year) FROM restoration;",
+      "pred": "SELECT MAX(end_year - start_year) FROM restoration",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Find the number of attendees at an event in New York City.",
+      "group": "easy",
+      "gold": "SELECT COUNT(Attendees) FROM Events WHERE City = 'New York City';",
+      "pred": "SELECT Attendees FROM Events WHERE City = 'New York City'",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "How many high-risk transactions occurred in the 'EMEA' region in the last quarter?",
+      "group": "easy",
+      "gold": "SELECT COUNT(*) FROM transactions WHERE region = 'EMEA' AND transaction_date >= '2021-01-01' AND transaction_date <= '2021-03-31';",
+      "pred": "SELECT COUNT(*) FROM transactions WHERE region = 'EMEA' AND transaction_date >= DATE('now', '-3 months')",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the total number of bus trips in London with a bike rack?",
+      "group": "easy",
+      "gold": "SELECT COUNT(*) FROM bus_trips WHERE has_bike_rack = true AND city = 'London';",
+      "pred": "SELECT COUNT(*) FROM bus_trips WHERE city = 'London' AND has_bike_rack = TRUE",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the average consumer rating for cruelty-free cosmetics products sourced from India?",
+      "group": "easy",
+      "gold": "SELECT AVG(consumer_rating) FROM product_info WHERE is_cruelty_free = true AND source_country = 'IN';",
+      "pred": "SELECT AVG(consumer_rating) FROM product_info WHERE is_cruelty_free = 1 AND source_country = 'IN'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the total grant amount awarded to minority serving institutions in 2021?",
+      "group": "easy",
+      "gold": "SELECT SUM(amount) FROM grants WHERE institution_type = 'Minority Serving Institution' AND year = 2021;",
+      "pred": "SELECT SUM(amount) FROM grants WHERE institution_type = 'Minority Serving Institution' AND year = 2021",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What's the average budget for accessible technology projects in Africa?",
+      "group": "easy",
+      "gold": "SELECT AVG(Budget) FROM Accessible_Tech_Projects WHERE Location = 'Africa';",
+      "pred": "SELECT AVG(Budget) FROM Accessible_Tech_Projects WHERE Location = 'Africa'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the minimum property tax for properties in the table 'co_ownership' that are located in the city of New York?",
+      "group": "easy",
+      "gold": "SELECT MIN(property_tax) FROM co_ownership WHERE city = 'New York';",
+      "pred": "SELECT MIN property_tax FROM co_ownership WHERE city = 'New York'",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "What was the water usage by month for the customer with id 5?",
+      "group": "easy",
+      "gold": "SELECT month, usage FROM customer_water_usage WHERE customer_id = 5;",
+      "pred": "SELECT month, SUM(usage) FROM customer_water_usage WHERE customer_id = 5 GROUP BY month",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the maximum number of space missions by astronauts from Japan?",
+      "group": "easy",
+      "gold": "SELECT Nationality, MAX(SpaceMissions) FROM Astronauts WHERE Nationality = 'Japan';",
+      "pred": "SELECT MAX(SpaceMissions) FROM Astronauts WHERE Nationality = 'Japan'",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What are the names and capabilities of military technologies developed in 'North America'?",
+      "group": "easy",
+      "gold": "SELECT tech_name, capabilities FROM military_tech WHERE region = 'North America';",
+      "pred": "SELECT tech_name, capabilities FROM military_tech WHERE region = 'North America'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the maximum age of all koalas in the 'australia' habitat?",
+      "group": "easy",
+      "gold": "SELECT max_age FROM habitats WHERE name = 'australia' AND animal_type = 'koala';",
+      "pred": "SELECT max_age FROM habitats WHERE animal_type = 'koala' AND name = 'australia'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "How many marine species are affected by pollution in the Arctic Ocean?",
+      "group": "easy",
+      "gold": "SELECT COUNT(*) FROM Arctic_Marine_Species WHERE is_affected_by_pollution = true;",
+      "pred": "SELECT COUNT(*) FROM Arctic_Marine_Species WHERE is_affected_by_pollution = true",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Who are the researchers from the 'University of Anchorage'?",
+      "group": "easy",
+      "gold": "SELECT name, affiliation FROM researchers WHERE affiliation = 'University of Anchorage';",
+      "pred": "SELECT name FROM researchers WHERE affiliation = 'University of Anchorage'",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "How many military innovation projects were initiated in 2019?",
+      "group": "easy",
+      "gold": "SELECT SUM(projects) FROM military_innovation WHERE year = 2019;",
+      "pred": "SELECT projects FROM military_innovation WHERE year = 2019",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "List all suppliers who provide products to 'Organic Foods' store in the 'StoreSuppliers' table",
+      "group": "easy",
+      "gold": "SELECT supplier FROM StoreSuppliers WHERE store = 'Organic Foods';",
+      "pred": "SELECT supplier FROM StoreSuppliers WHERE store = 'Organic Foods'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Calculate the average property price per square foot in Sydney for properties built since 2015.",
+      "group": "easy",
+      "gold": "SELECT AVG(Price / SquareFootage) FROM Sydney_Properties WHERE Year >= 2015;",
+      "pred": "SELECT AVG(Price / SquareFootage) FROM Sydney_Properties WHERE Year > 2015",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the total climate finance allocated for adaptation projects in South America?",
+      "group": "easy",
+      "gold": "SELECT SUM(amount) FROM climate_finance WHERE region = 'South America' AND sector = 'Adaptation';",
+      "pred": "SELECT SUM(amount) FROM climate_finance WHERE region = 'South America' AND sector = 'Adaptation'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "How many healthcare facilities were established in total, by organizations located in \"Africa\" with the org_category \"Community-based\"?",
+      "group": "easy",
+      "gold": "SELECT COUNT(*) FROM healthcare_facilities WHERE org_location = 'Africa' AND org_category = 'Community-based';",
+      "pred": "SELECT COUNT(*) FROM healthcare_facilities WHERE org_location = 'Africa' AND org_category = 'Community-based'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the minimum price of cruelty-free skincare products sold in Italy?",
+      "group": "easy",
+      "gold": "SELECT MIN(price) FROM skincare_sales WHERE is_cruelty_free = true AND country = 'Italy';",
+      "pred": "SELECT MIN(price) FROM skincare_sales WHERE is_cruelty_free = 1 AND country = 'Italy'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "How many high-risk accounts are in the Asia-Pacific region with a balance greater than $100,000?",
+      "group": "easy",
+      "gold": "SELECT COUNT(*) FROM accounts WHERE region = 'Asia-Pacific' AND risk_level = 'high' AND balance > 100000.00;",
+      "pred": "SELECT COUNT(*) FROM accounts WHERE risk_level = 'high' AND region = 'Asia-Pacific' AND balance > 100000.00",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Number of awards won by female directors?",
+      "group": "easy",
+      "gold": "SELECT COUNT(*) FROM Awards WHERE director_gender = 'female';",
+      "pred": "SELECT COUNT(id) FROM Awards WHERE director_gender = 'female'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the average price of cotton textiles sourced from the United States?",
+      "group": "easy",
+      "gold": "SELECT AVG(price) FROM textile_sourcing WHERE material = 'cotton' AND country = 'United States';",
+      "pred": "SELECT AVG(price) FROM textile_sourcing WHERE material = 'cotton' AND country = 'United States'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the total weight of unsold cannabis inventory for Dispensary C?",
+      "group": "easy",
+      "gold": "SELECT SUM(weight) FROM inventory WHERE dispensary = 'Dispensary C' AND product = 'Cannabis' AND sold = FALSE;",
+      "pred": "SELECT SUM(weight) FROM inventory WHERE dispensary = 'Dispensary C' AND product = 'Cannabis' AND sold = FALSE",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the number of startups founded by non-binary individuals in the technology industry?",
+      "group": "easy",
+      "gold": "SELECT COUNT(*) FROM company WHERE founder_gender = 'Non-binary' AND industry = 'Technology';",
+      "pred": "SELECT COUNT(*) FROM company WHERE industry = 'Technology' AND founder_gender = 'Non-binary'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Find the number of wastewater treatment plants in California and Texas.",
+      "group": "easy",
+      "gold": "SELECT num_plants FROM treatment_plants WHERE state IN ('California', 'Texas')",
+      "pred": "SELECT num_plants FROM treatment_plants WHERE state IN ('California', 'Texas')",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the average weight of ingredients in vegetarian dishes in the lunch menu?",
+      "group": "easy",
+      "gold": "SELECT AVG(weight) FROM LunchMenu WHERE dish_type = 'vegetarian';",
+      "pred": "SELECT AVG(T1.weight) FROM LunchMenu AS T1 INNER JOIN LunchMenu AS T2 ON T1.menu_item = T2.menu_item WHERE T1.dish_type = 'vegetarian'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What are the unique types of events funded by the \"Government\" funding source?",
+      "group": "easy",
+      "gold": "SELECT DISTINCT event_type FROM Events WHERE funding_source = 'Government';",
+      "pred": "SELECT DISTINCT event_type FROM Events WHERE funding_source = 'Government'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the total number of policies for 'High-Risk' drivers?",
+      "group": "easy",
+      "gold": "SELECT COUNT(*) FROM policies WHERE driver_risk = 'High-Risk';",
+      "pred": "SELECT COUNT(*) FROM policies WHERE driver_risk = 'High-Risk'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "How many vessels are in the 'vessels' table?",
+      "group": "easy",
+      "gold": "SELECT COUNT(*) FROM vessels;",
+      "pred": "SELECT COUNT(*) FROM vessels",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "List safety officers in the Production and Research departments.",
+      "group": "easy",
+      "gold": "SELECT * FROM Employees WHERE Role = 'Safety Officer' AND Department IN ('Production', 'Research');",
+      "pred": "SELECT Name FROM Employees WHERE Role = 'Safety Officer' AND Department IN ('Production', 'Research')",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the maximum year a deep-sea exploration was conducted?",
+      "group": "easy",
+      "gold": "SELECT MAX(year) FROM deep_sea_exploration;",
+      "pred": "SELECT MAX year FROM deep_sea_exploration",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "What is the production count for well 'E05' in 'Amazon Rainforest'?",
+      "group": "easy",
+      "gold": "SELECT production_count FROM production WHERE well_id = 'E05';",
+      "pred": "SELECT production_count FROM production WHERE well_id = 'E05'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "How many space missions were successfully completed by 'AgencyX'?",
+      "group": "easy",
+      "gold": "SELECT COUNT(*) FROM Missions WHERE agency = 'AgencyX' AND success = TRUE;",
+      "pred": "SELECT COUNT(*) FROM Missions WHERE agency = 'AgencyX' AND success = TRUE",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the total donation amount for each year?",
+      "group": "easy",
+      "gold": "SELECT * FROM yearly_donations;",
+      "pred": "SELECT * FROM yearly_donations",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the total area of 'Temperate Forests' under sustainable management?",
+      "group": "easy",
+      "gold": "SELECT SUM(area) FROM TemperateForests WHERE region = 'Temperate Forests' AND management_status = 'sustainable';",
+      "pred": "SELECT SUM(area) FROM TemperateForests WHERE region = 'Temperate Forests' AND management_status = 'sustainable'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What are the names and types of bridges in California?",
+      "group": "easy",
+      "gold": "SELECT Name, Type FROM Bridges WHERE State = 'California';",
+      "pred": "SELECT Name, Type FROM Bridges WHERE State = 'California'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the minimum fare for a route in the 'north' region with wheelchair accessibility?",
+      "group": "easy",
+      "gold": "SELECT MIN(Routes.fare) FROM Routes WHERE Routes.region = 'north' AND Routes.wheelchair_accessible = true;",
+      "pred": "SELECT MIN(fare) FROM Routes WHERE region = 'north' AND wheelchair_accessible = TRUE",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the average length of stay in minutes for returning visitors from the Asia-Pacific region?",
+      "group": "easy",
+      "gold": "SELECT AVG(V.LengthOfStay) as AverageLengthOfStay FROM Visitors V WHERE V.Region = 'Asia-Pacific' AND V.IsReturning = true;",
+      "pred": "SELECT AVG(LengthOfStay) FROM Visitors WHERE Region = 'Asia-Pacific' AND IsReturning = TRUE",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Identify the number of open data initiatives in the European Union in 2020",
+      "group": "easy",
+      "gold": "SELECT SUM(num_initiatives) FROM open_data WHERE country IN ('France', 'Germany', 'Italy', 'Spain', 'Poland') AND year = 2020;",
+      "pred": "SELECT COUNT(*) FROM open_data WHERE country IN ('France', 'Germany') AND year = 2020",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "How many rural infrastructure projects have been implemented in Mexico since 2010 that targeted economic diversification?",
+      "group": "easy",
+      "gold": "SELECT COUNT(*) FROM infrastructure_projects WHERE location = 'Mexico' AND sector = 'Economic Diversification' AND start_date <= '2010-12-31' AND (end_date >= '2010-12-31' OR end_date IS NULL);",
+      "pred": "SELECT COUNT(*) FROM infrastructure_projects WHERE location = 'Mexico' AND sector = 'Energy' AND project_name LIKE '%Rural%' AND start_date >= '2010-01-01'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the minimum depth of all marine protected areas in the Pacific region?",
+      "group": "easy",
+      "gold": "SELECT MIN(min_depth) FROM marine_protected_areas WHERE region = 'Pacific';",
+      "pred": "SELECT MIN(min_depth) FROM marine_protected_areas WHERE region = 'Pacific'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the total mass of exoplanets with a discovered atmosphere?",
+      "group": "easy",
+      "gold": "SELECT SUM(mass) FROM exoplanets WHERE atmosphere = true;",
+      "pred": "SELECT SUM(mass) FROM exoplanets WHERE atmosphere = 1",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the average attendance for 'Jazz' concerts?",
+      "group": "easy",
+      "gold": "SELECT avg_attendance FROM concerts WHERE genre = 'Jazz';",
+      "pred": "SELECT AVG(avg_attendance) FROM concerts WHERE genre = 'Jazz'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "List all the unique countries where we have active oil rigs",
+      "group": "easy",
+      "gold": "SELECT DISTINCT country FROM oil_rigs WHERE status = 'active';",
+      "pred": "SELECT DISTINCT country FROM oil_rigs WHERE status = 'active'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "How many sustainable tourism initiatives were implemented in South America in 2021?",
+      "group": "easy",
+      "gold": "SELECT SUM(num_initiatives) FROM sustainable_tourism_initiatives WHERE country IN ('Argentina', 'Colombia', 'Peru') AND year = 2021;",
+      "pred": "SELECT SUM(num_initiatives) FROM sustainable_tourism_initiatives WHERE country IN ('Argentina', 'Colombia', 'Peru') AND year = 2021",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Which countries have the highest adoption rate of VR technology in gaming?",
+      "group": "easy",
+      "gold": "SELECT country, adoption_rate FROM gaming_vr ORDER BY adoption_rate DESC LIMIT 1;",
+      "pred": "SELECT country FROM gaming_vr ORDER BY adoption_rate DESC LIMIT 1",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "List the ports with their total cargo weight for 'Fruit' type from the 'CARGO_HANDLING' table.",
+      "group": "medium",
+      "gold": "SELECT P.PortName, SUM(CH.Weight) FROM PORTS P JOIN CARGO_HANDLING CH ON P.ID = CH.PortID WHERE CH.CargoType = 'Fruit' GROUP BY P.PortName;",
+      "pred": "SELECT T1.PortName, SUM(T2.Weight) FROM PORTS AS T1 INNER JOIN CARGO_HANDLING AS T2 ON T1.ID = T2.PortID WHERE T2.CargoType = 'Fruit'",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "Find the top 3 regions with the highest water conservation efforts in 2021, excluding the 'urban' sector.",
+      "group": "medium",
+      "gold": "SELECT region, SUM(efforts) AS total_efforts FROM conservation_efforts WHERE year = 2021 AND sector != 'urban' GROUP BY region ORDER BY total_efforts DESC LIMIT 3;",
+      "pred": "SELECT region, SUM(efforts) AS total_efforts\nFROM conservation_efforts\nWHERE sector != 'urban' AND year = 2021\nGROUP BY region\nORDER BY total_efforts DESC\nLIMIT 3",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Show the top 5 employees who have been in training the longest, ordered by total training hours in descending order.",
+      "group": "medium",
+      "gold": "SELECT emp_id, SUM(training_hours) as total_training_hours FROM trainings GROUP BY emp_id ORDER BY total_training_hours DESC LIMIT 5;",
+      "pred": "SELECT emp_id, SUM(training_hours) AS total_training_hours FROM trainings GROUP BY emp_id ORDER BY total_training_hours DESC LIMIT 5",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the maximum carbon emissions reduction achieved by hotels in each continent, and the number of hotels that achieved this reduction?",
+      "group": "medium",
+      "gold": "SELECT Continent, MAX(CO2EmissionsReduction) as MaxReduction, COUNT(*) as HotelCount FROM Hotels GROUP BY Continent;",
+      "pred": "SELECT Continent, MAX(CO2EmissionsReduction) AS MaxReduction, COUNT(HotelID) AS NumHotels \nFROM Hotels \nGROUP BY Continent",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Average healthcare access score in urban areas by year.",
+      "group": "medium",
+      "gold": "SELECT Year, AVG(Score) FROM HealthcareAccessScore WHERE Area = 'Urban' GROUP BY Year;",
+      "pred": "SELECT AVG(Score) AS AverageScore, Year FROM HealthcareAccessScore WHERE Area = 'Urban' GROUP BY Year",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the total cost of satellite launches for each country?",
+      "group": "medium",
+      "gold": "SELECT country, SUM(cost) as total_cost FROM satellites GROUP BY country;",
+      "pred": "SELECT country, SUM(cost) FROM satellites GROUP BY country",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the percentage of total humanitarian aid spent on education in each world region?",
+      "group": "medium",
+      "gold": "SELECT region, (SUM(case when category = 'Education' then amount else 0 end) / SUM(amount)) * 100 as education_percentage FROM humanitarian_aid GROUP BY region;",
+      "pred": "SELECT region, (SUM(CASE WHEN category = 'Education' THEN amount ELSE 0 END) / SUM(amount)) * 100 FROM humanitarian_aid GROUP BY region",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the most common type of crime in each district?",
+      "group": "medium",
+      "gold": "SELECT District, CrimeType FROM Crimes GROUP BY District;",
+      "pred": "SELECT District, MAX(CASE WHEN CrimeType = 'Theft' THEN 1 ELSE 0 END) AS MostCommonTheft, \n       MAX(CASE WHEN CrimeType = 'Assault' THEN 1 ELSE 0 END) AS MostCommonAssault, \n       MAX(CASE WHEN CrimeType = 'Vandalism' THEN 1 ELSE 0 END) AS MostCommonVandalism \nFROM Crimes \nGROUP BY District",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "Find the total number of virtual tour bookings by users from Asia?",
+      "group": "medium",
+      "gold": "SELECT COUNT(*) FROM user_bookings JOIN user_profiles ON user_bookings.user_id = user_profiles.user_id WHERE user_profiles.region = 'Asia';",
+      "pred": "SELECT COUNT(*) FROM user_bookings AS T1 INNER JOIN user_profiles AS T2 ON T1.user_id = T2.user_id WHERE T2.region = 'Asia' AND T1.tour_id = 1",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the average carbon price in the 'carbon_prices' table, grouped by region?",
+      "group": "medium",
+      "gold": "SELECT c.region, AVG(c.price) as avg_price FROM carbon_prices c GROUP BY c.region;",
+      "pred": "SELECT AVG(price) AS average_price, region FROM carbon_prices GROUP BY region",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "How many mobile subscribers are there in each region?",
+      "group": "medium",
+      "gold": "SELECT region, COUNT(*) FROM mobile_subscribers GROUP BY region;",
+      "pred": "SELECT region, COUNT(*) FROM mobile_subscribers GROUP BY region",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the average donation amount and number of donations for each program in the 'programs' and 'donations' tables?",
+      "group": "medium",
+      "gold": "SELECT p.program_name, AVG(d.donation_amount) as avg_donation, COUNT(d.donation_id) as num_donations FROM programs p JOIN donations d ON p.program_id = d.program_id GROUP BY p.program_name;",
+      "pred": "SELECT program_name, AVG(donation_amount) AS average_donation, COUNT(donation_id) AS total_donations FROM donations GROUP BY program_id",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "Find the maximum temperature for each crop type",
+      "group": "medium",
+      "gold": "SELECT type, MAX(temperature) FROM crop GROUP BY type;",
+      "pred": "SELECT type, MAX(temperature) AS max_temperature FROM crop GROUP BY type",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Calculate the percentage of health equity metrics met by each community health worker in the West region for 2020 and 2021.",
+      "group": "medium",
+      "gold": "SELECT worker_id, (SUM(CASE WHEN metric1 THEN 1 ELSE 0 END) + SUM(CASE WHEN metric2 THEN 1 ELSE 0 END) + SUM(CASE WHEN metric3 THEN 1 ELSE 0 END)) * 100.0 / 3 as percentage_met FROM health_equity_metrics_worker WHERE region = 'West' AND year IN (2020, 2021) GROUP BY worker_id;",
+      "pred": "SELECT \n    worker_id, \n    region, \n    year, \n    COUNT(CASE WHEN metric1 THEN 1 END) AS metric1_met, \n    COUNT(CASE WHEN metric2 THEN 1 END) AS metric2_met, \n    COUNT(CASE WHEN metric3 THEN 1 END) AS metric3_met, \n    (COUNT(CASE WHEN metric1 THEN 1 END) + COUNT(CASE WHEN metric2 THEN 1 END) + COUNT(CASE WHEN metric3 THEN 1 END)) / COUNT(*) * 100 AS percentage_met\nFROM \n    health_equity_metrics_worker\nWHERE \n    region = 'West'\nGROUP BY \n    worker_id, \n    region, \n    year",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the maximum funding amount received by a startup in the biotech sector?",
+      "group": "medium",
+      "gold": "SELECT MAX(funding_amount) FROM funding JOIN startups ON startups.id = funding.startup_id WHERE startups.industry = 'Biotech';",
+      "pred": "SELECT MAX(funding_amount) FROM funding WHERE industry = 'Biotech'",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "Get the total number of points scored by each team in the 2021 NBA season",
+      "group": "medium",
+      "gold": "SELECT a.team_name, SUM(b.points) as total_points FROM teams a JOIN points b ON a.team_id = b.team_id WHERE b.season = '2021' GROUP BY a.team_name;",
+      "pred": "SELECT team_name, SUM(points) FROM points WHERE season = '2021' GROUP BY team_name",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "What is the total donation amount by each program in Q1 2022?",
+      "group": "medium",
+      "gold": "SELECT p.pname, SUM(d.amount) as total_donation FROM donation d JOIN program p ON d.pid = p.pid WHERE d.donation_date BETWEEN '2022-01-01' AND '2022-03-31' GROUP BY p.pname;",
+      "pred": "SELECT SUM(amount) AS total_donation \nFROM donation \nWHERE EXTRACT(MONTH FROM donation_date) = 1 \nAND EXTRACT(YEAR FROM donation_date) = 2022 \nAND pid IN (SELECT pid FROM program)",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "List all mines and their number of employees, grouped by country",
+      "group": "medium",
+      "gold": "SELECT mine.country, COUNT(employee.id) AS employee_count FROM mine INNER JOIN employee ON mine.id = employee.mine_id GROUP BY mine.country;",
+      "pred": "SELECT country, COUNT(mine_id) AS num_employees FROM mine GROUP BY country",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "How many timber production sites are there in each country, and what is their total area in hectares, broken down by year of establishment?",
+      "group": "medium",
+      "gold": "SELECT country, establishment_year, COUNT(*), SUM(area) FROM timber_production_2 GROUP BY country, establishment_year;",
+      "pred": "SELECT country, establishment_year, SUM(area) FROM timber_production_2 GROUP BY country, establishment_year",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "Find the total sales of vendors located in the Midwest region.",
+      "group": "medium",
+      "gold": "SELECT SUM(amount) FROM sales JOIN vendors ON sales.vendor_id = vendors.vendor_id WHERE vendors.region = 'Midwest';",
+      "pred": "SELECT SUM(amount) FROM sales WHERE vendor_id IN (SELECT vendor_id FROM vendors WHERE region = 'Midwest')",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "List the top 3 companies by R&D expenditures in the oncology department that have the highest sales growth between 2017 and 2018, excluding companies from North America.",
+      "group": "medium",
+      "gold": "SELECT a.name, a.expenditures, a.sales, ((a.sales / b.sales - 1) * 100) AS sales_growth FROM companies a INNER JOIN companies b ON a.name = b.name AND a.department = b.department AND a.company_location = b.company_location WHERE a.department = 'Oncology' AND a.company_location NOT IN ('North America') AND b.department = 'Oncology' AND b.company_location NOT IN ('North America') GROUP BY a.name, a.expenditures, a.sales ORDER BY a.expenditures DESC, sales_growth DESC LIMIT 3;",
+      "pred": "SELECT name, department, expenditures, sales, (sales - sales_2017) AS sales_growth\nFROM (\n    SELECT name, department, expenditures, sales, sales_2017,\n    ROW_NUMBER() OVER (ORDER BY expenditures DESC) AS r,\n    ROW_NUMBER() OVER (PARTITION BY department ORDER BY (sales - sales_2017) DESC) AS sales_growth_r\n    FROM (\n        SELECT name, department, expenditures, sales, sales - LAG(sales) OVER (PARTITION BY name ORDER BY year) AS sales_2017\n        FROM companies\n        WHERE department = 'Oncology' AND company_location != 'North America'\n    ) AS subquery\n    WHERE sales_2017 IS NOT NULL\n) AS subquery_2\nWHERE r = 1 AND sales_growth_r = 1\nORDER BY r, sales_growth_r",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "Which countries produce cruelty-free skincare products and how many are there?",
+      "group": "medium",
+      "gold": "SELECT country, SUM(product_count) as total_products FROM cruelty_free_products WHERE cruelty_free = true GROUP BY country;",
+      "pred": "SELECT country, product_count FROM cruelty_free_products WHERE cruelty_free = true",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the distribution of users by age group for each virtual tour?",
+      "group": "medium",
+      "gold": "SELECT tour_id, age_group, COUNT(*) as user_count FROM virtual_tour_users GROUP BY tour_id, age_group;",
+      "pred": "SELECT tour_id, age_group, COUNT(*) AS count FROM virtual_tour_users GROUP BY tour_id, age_group",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "How many games were played in each city?",
+      "group": "medium",
+      "gold": "SELECT c.city, COUNT(g.game_id) FROM cities c JOIN games g ON c.city = g.city GROUP BY c.city;",
+      "pred": "SELECT city, COUNT(game_id) FROM games GROUP BY city",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the total length of highways in 'Highways' table for each state?",
+      "group": "medium",
+      "gold": "SELECT state, SUM(length) FROM Highways GROUP BY state;",
+      "pred": "SELECT state, SUM(length) FROM Highways GROUP BY state",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Calculate the average quantity of sustainable materials used by each brand, excluding 'BrandA'?",
+      "group": "medium",
+      "gold": "SELECT BrandName, AVG(Quantity) as AvgQuantity FROM Brands WHERE BrandName != 'BrandA' GROUP BY BrandName;",
+      "pred": "SELECT AVG(Quantity) AS AverageQuantity, BrandName FROM Brands WHERE BrandName != 'BrandA' AND Material IN ('Organic Cotton', 'Organic Polyester', 'Tencel', 'Recycled Polyester') GROUP BY BrandName",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the average salary of employees in factories with a certain certification?",
+      "group": "medium",
+      "gold": "SELECT AVG(employees.salary) FROM factories INNER JOIN employees ON factories.factory_id = employees.factory_id WHERE factories.certified = TRUE;",
+      "pred": "SELECT AVG(salary) FROM employees WHERE factory_id IN (SELECT factory_id FROM factories WHERE certified = TRUE)",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the average water consumption per household in Mumbai for the years 2018 and 2019?",
+      "group": "medium",
+      "gold": "SELECT Year, AVG(Water_Consumption) FROM Household_Water_Usage WHERE City = 'Mumbai' AND Year IN (2018, 2019) GROUP BY Year;",
+      "pred": "SELECT AVG(Water_Consumption) FROM Household_Water_Usage WHERE City = 'Mumbai' AND Year IN (2018, 2019)",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "List the names of mental health parity officers and the number of trainings they have conducted in the mental_health schema.",
+      "group": "medium",
+      "gold": "SELECT mental_health_parity_officers.name, COUNT(trainings_conducted.training_id) FROM mental_health_parity_officers INNER JOIN trainings_conducted ON mental_health_parity_officers.officer_id = trainings_conducted.officer_id GROUP BY mental_health_parity_officers.name;",
+      "pred": "SELECT T1.name, COUNT(T2.training_id) FROM mental_health_parity_officers AS T1 INNER JOIN trainings_conducted AS T2 ON T1.officer_id = T2.officer_id GROUP BY T1.name",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "How many eco-friendly hotels are there in Canada?",
+      "group": "medium",
+      "gold": "SELECT COUNT(*) FROM hotels INNER JOIN eco_hotels ON hotels.hotel_id = eco_hotels.hotel_id WHERE is_eco = true AND country = 'Canada';",
+      "pred": "SELECT COUNT(*) FROM hotels WHERE country = 'Canada' AND hotel_id IN (SELECT hotel_id FROM eco_hotels WHERE is_eco = 1)",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Show total number of union members by state",
+      "group": "medium",
+      "gold": "SELECT state, COUNT(*) as total_members FROM union_members GROUP BY state;",
+      "pred": "SELECT state, COUNT(*) FROM union_members GROUP BY state",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the total number of military equipment types maintained by each division?",
+      "group": "medium",
+      "gold": "SELECT division_id, COUNT(DISTINCT equipment_name) as total_equipment_types FROM equipment GROUP BY division_id;",
+      "pred": "SELECT T1.division_name, COUNT(T2.equipment_name) FROM division AS T1 INNER JOIN equipment AS T2 ON T1.division_id = T2.division_id GROUP BY T1.division_name",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the average number of refugees helped per disaster in each country?",
+      "group": "medium",
+      "gold": "SELECT country, AVG(refugees_helped) AS avg_refugees_per_disaster FROM disasters GROUP BY country",
+      "pred": "SELECT country, AVG(refugees_helped) FROM disasters GROUP BY country",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the difference in average salary between employees who have and have not completed diversity and inclusion training, by job title and region?",
+      "group": "medium",
+      "gold": "SELECT Region, JobTitle, AVG(CASE WHEN CompletedDiversityTraining THEN Salary ELSE NULL END) - AVG(CASE WHEN NOT CompletedDiversityTraining THEN Salary ELSE NULL END) AS Salary_Difference FROM Employees GROUP BY Region, JobTitle;",
+      "pred": "SELECT \n    JobTitle, \n    Region, \n    AVG(CASE WHEN CompletedDiversityTraining THEN Salary ELSE 0 END) AS AverageSalaryWithTraining,\n    AVG(CASE WHEN NOT CompletedDiversityTraining THEN Salary ELSE 0 END) AS AverageSalaryWithoutTraining",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "Calculate the average number of bridges constructed per year in the Pacific Northwest, and the total bridge construction cost for each year since 2000.",
+      "group": "medium",
+      "gold": "SELECT construction_year, AVG(length) AS avg_bridges_per_year, SUM(cost) AS total_cost FROM bridge_projects WHERE location = 'Pacific Northwest' AND construction_year >= 2000 GROUP BY construction_year;",
+      "pred": "SELECT \n    construction_year, \n    AVG(CASE WHEN location = 'Pacific Northwest' THEN 1 ELSE 0 END) AS avg_bridges_per_year, \n    SUM(CASE WHEN location = 'Pacific Northwest' THEN cost ELSE 0 END) AS total_cost",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "What is the average performance score for each game genre?",
+      "group": "medium",
+      "gold": "SELECT game_genre, AVG(performance_score) as avg_score FROM game_genre_performance GROUP BY game_genre;",
+      "pred": "SELECT AVG(performance_score) AS average_performance, game_genre FROM game_genre_performance GROUP BY game_genre",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "Who are the top 2 artists with the most R&B songs?",
+      "group": "medium",
+      "gold": "SELECT artists.artist_name, COUNT(songs.song_id) as song_count FROM songs INNER JOIN artists ON songs.artist_name = artists.artist_name WHERE songs.genre = 'R&B' GROUP BY artists.artist_name ORDER BY song_count DESC LIMIT 2;",
+      "pred": "SELECT artist_name FROM songs WHERE genre = 'R&B' GROUP BY artist_name ORDER BY COUNT(song_id) DESC LIMIT 2",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "List the number of BIPOC-led startups in the green technology sector with Series B funding or higher",
+      "group": "medium",
+      "gold": "SELECT COUNT(DISTINCT companies.id) FROM founders JOIN companies ON founders.company_id = companies.id WHERE companies.industry = 'Green Technology' AND founders.ethnicity = 'BIPOC' AND companies.funding_round >= 'Series B';",
+      "pred": "SELECT COUNT(*) FROM companies AS T1 INNER JOIN founders AS T2 ON T1.id = T2.company_id WHERE T1.industry = 'Green Technology' AND (T2.ethnicity = 'BIPOC' OR T1.funding_round = 'Series B' OR T1.funding_round = 'Series C')",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "How many public schools are there in each state?",
+      "group": "medium",
+      "gold": "SELECT state, COUNT(*) as school_count FROM schools GROUP BY state;",
+      "pred": "SELECT state, COUNT(*) \nFROM schools \nWHERE state IN ('California', 'Texas') \nGROUP BY state",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the number of hospitals in each state, ordered by the number of hospitals?",
+      "group": "medium",
+      "gold": "SELECT state, COUNT(*) as hospital_count FROM hospitals GROUP BY state ORDER BY hospital_count DESC;",
+      "pred": "SELECT state, COUNT(*) AS num_hospitals FROM hospitals GROUP BY state ORDER BY num_hospitals DESC",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Which countries are the source of unsuccessful login attempts on system S009, and what are their respective counts?",
+      "group": "medium",
+      "gold": "SELECT login_country, COUNT(*) as count FROM unsuccessful_logins WHERE system_target = 'S009' GROUP BY login_country;",
+      "pred": "SELECT login_country, COUNT(*) FROM unsuccessful_logins WHERE system_target = 'S009' GROUP BY login_country",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the average stocking density of fish in freshwater farms, grouped by farm type, where the density is greater than 1000 fish per cubic meter?",
+      "group": "medium",
+      "gold": "SELECT farm_type, AVG(stocking_density) FROM freshwater_farms WHERE stocking_density > 1000 GROUP BY farm_type;",
+      "pred": "SELECT AVG(stocking_density) AS average_density, farm_type FROM freshwater_farms WHERE stocking_density > 1000 GROUP BY farm_type",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the total landfill capacity in Europe as of 2021, separated by region?",
+      "group": "medium",
+      "gold": "SELECT region, SUM(capacity) FROM LandfillCapacityEurope WHERE year = 2021 GROUP BY region;",
+      "pred": "SELECT region, SUM(capacity) AS total_capacity FROM LandfillCapacityEurope WHERE year = 2021 GROUP BY region",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Find the maximum age of visitors who attended exhibitions in Tokyo?",
+      "group": "medium",
+      "gold": "SELECT MAX(age) FROM Visitors v JOIN Exhibitions e ON v.exhibition_id = e.exhibition_id WHERE e.city = 'Tokyo';",
+      "pred": "SELECT MAX(age) FROM Visitors WHERE exhibition_id = 5",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Show the total revenue from concert ticket sales for the artist 'BTS'",
+      "group": "medium",
+      "gold": "SELECT artist_name, SUM(tickets_sold * ticket_price) as total_revenue FROM concerts WHERE artist_name = 'BTS' GROUP BY artist_name;",
+      "pred": "SELECT SUM(ticket_price * tickets_sold) FROM concerts WHERE artist_name = 'BTS'",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "List all countries and their corresponding peacekeeping operation budgets from the 'Budget' and 'Countries' tables",
+      "group": "medium",
+      "gold": "SELECT Countries.country, Budget.budget FROM Countries INNER JOIN Budget ON Countries.country = Budget.country;",
+      "pred": "SELECT C.country, B.budget, C.peacekeeping_operation FROM Budget B JOIN Countries C ON B.country = C.country",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the total retail price of sustainable fabrics by country of origin?",
+      "group": "medium",
+      "gold": "SELECT country_of_origin, SUM(retail_price) as total_retail_price FROM products GROUP BY country_of_origin;",
+      "pred": "SELECT country_of_origin, SUM(retail_price) FROM products WHERE country_of_origin IN ('India', 'France') GROUP BY country_of_origin",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "Which countries have the most unvaccinated children under 5 in the 'vaccinations' table?",
+      "group": "medium",
+      "gold": "SELECT country, SUM(num_children_unvaccinated) as total_unvaccinated FROM vaccinations GROUP BY country ORDER BY total_unvaccinated DESC;",
+      "pred": "SELECT country FROM vaccinations WHERE num_children_unvaccinated = ( SELECT MAX(num_children_unvaccinated) FROM vaccinations )",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the maximum safety score for chemical products manufactured in the Asian region?",
+      "group": "medium",
+      "gold": "SELECT MAX(CP.SafetyScore) AS MaxScore FROM ChemicalProducts CP INNER JOIN Manufacturers M ON CP.ManufacturerID = M.ManufacturerID WHERE M.Region = 'Asia';",
+      "pred": "SELECT MAX(SafetyScore) FROM ChemicalProducts WHERE Region = 'Asia'",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "What is the total quantity of ingredients sourced from local farmers?",
+      "group": "medium",
+      "gold": "SELECT SUM(inventory.quantity) FROM inventory INNER JOIN suppliers ON inventory.supplier_id = suppliers.supplier_id WHERE suppliers.location = 'Local';",
+      "pred": "SELECT SUM(quantity) FROM inventory WHERE supplier_id IN (SELECT supplier_id FROM suppliers WHERE location = 'Local')",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the name of the spacecraft with the highest mass?",
+      "group": "hard",
+      "gold": "SELECT name FROM Spacecraft WHERE mass = (SELECT MAX(mass) FROM Spacecraft);",
+      "pred": "SELECT name FROM Spacecraft ORDER BY mass DESC LIMIT 1",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Find the top 2 chemical plants with the highest safety violation cost in Japan.",
+      "group": "hard",
+      "gold": "SELECT * FROM (SELECT plant_id, plant_name, safety_violation_cost, ROW_NUMBER() OVER (ORDER BY safety_violation_cost DESC) as rn FROM chemical_plants WHERE country = 'Japan') tmp WHERE rn <= 2;",
+      "pred": "SELECT plant_name, safety_violation_cost FROM chemical_plants WHERE country = 'Japan' ORDER BY safety_violation_cost DESC LIMIT 2",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "Determine the percentage of sales for each product category in each state",
+      "group": "hard",
+      "gold": "SELECT s1.product_category, s1.state, SUM(s1.sales) / (SELECT SUM(s2.sales) FROM sales s2 WHERE s2.state = s1.state) FROM sales s1 GROUP BY s1.product_category, s1.state;",
+      "pred": "SELECT \n    product_category, \n    state, \n    ROUND(sales / GREATEST(sales, 1), 2) * 100 AS percentage_of_sales\nFROM \n    sales",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "How many visitors who identify as 'Male' have spent more than $100 on events in the 'Art' category?",
+      "group": "hard",
+      "gold": "SELECT COUNT(*) AS Num_Visitors FROM Visitors V INNER JOIN VisitorSpending VS ON V.VisitorID = VS.VisitorID INNER JOIN Events E ON VS.EventID = E.EventID WHERE V.Gender = 'Male' AND VS.Spending > 100 AND E.EventCategory = 'Art';",
+      "pred": "SELECT COUNT(T1.VisitorID) FROM Visitors AS T1 INNER JOIN VisitorSpending AS T2 ON T1.VisitorID = T2.VisitorID INNER JOIN Events AS T3 ON T2.EventID = T3.EventID WHERE T1.Gender = 'Male' AND T3.EventCategory = 'Art' AND T2.Spending > 100",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "How many innovations have been made in the African region since 2016?",
+      "group": "hard",
+      "gold": "SELECT COUNT(*) FROM innovation i INNER JOIN innovation_region ir ON i.id = ir.innovation_id INNER JOIN region r ON ir.region_id = r.id WHERE r.region = 'Africa' AND i.year >= 2016;",
+      "pred": "SELECT COUNT(*) FROM innovation_region AS tr INNER JOIN innovation AS i ON tr.innovation_id = i.id INNER JOIN region AS r ON tr.region_id = r.id WHERE r.region = 'Africa' AND i.year > 2016",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the average number of smart contracts developed per developer in Africa?",
+      "group": "hard",
+      "gold": "SELECT AVG(sc_per_dev) FROM (SELECT COUNT(*) as sc_per_dev FROM smart_contracts sc INNER JOIN developers d ON sc.developer_id = d.id GROUP BY d.id) as subquery;",
+      "pred": "SELECT AVG(sc.id) FROM smart_contracts sc JOIN developers d ON sc.developer_id = d.id WHERE d.country = 'South Africa'",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "Identify the number of unique artists who have released music in the Pop and Hip Hop genres.",
+      "group": "hard",
+      "gold": "SELECT COUNT(DISTINCT ArtistID) FROM (SELECT ArtistID FROM ArtistGenre2 WHERE Genre = 'Pop' INTERSECT SELECT ArtistID FROM ArtistGenre2 WHERE Genre = 'Hip Hop') T;",
+      "pred": "SELECT COUNT(DISTINCT ArtistID) FROM ArtistGenre2 WHERE Genre IN ('Pop', 'Hip Hop')",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "Which menu categories have a daily revenue greater than the average daily revenue?",
+      "group": "hard",
+      "gold": "SELECT menu_category, daily_revenue FROM menu_engineering WHERE daily_revenue > (SELECT AVG(daily_revenue) FROM menu_engineering);",
+      "pred": "SELECT menu_category FROM menu_engineering WHERE daily_revenue > (SELECT AVG(daily_revenue) FROM menu_engineering)",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the percentage of women in the Mining department?",
+      "group": "hard",
+      "gold": "SELECT (COUNT(*) * 100.0 / (SELECT COUNT(*) FROM Employees WHERE Department = 'Mining')) AS Percentage FROM Employees WHERE Department = 'Mining' AND Gender = 'Female';",
+      "pred": "SELECT CAST(SUM(CASE WHEN Gender = 'Female' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(CASE WHEN Department = 'Mining' THEN 1 ELSE 0 END) FROM Employees",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Which ethical labor certifications are associated with which products in the product_labor_certifications table?",
+      "group": "hard",
+      "gold": "SELECT p.product_name, lc.certification_name FROM products p INNER JOIN product_labor_certifications plc ON p.product_id = plc.product_id INNER JOIN labor_certifications lc ON plc.certification_id = lc.certification_id;",
+      "pred": "SELECT T1.product_name, T2.certification_name FROM product_labor_certifications AS T1 INNER JOIN labor_certifications AS T2 ON T1.certification_id = T2.certification_id",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "Find the total number of unique donors from the year 2020 who have never donated again?",
+      "group": "hard",
+      "gold": "SELECT COUNT(DISTINCT donor_name) as total_unique_donors FROM Donors WHERE first_donation_date >= '2020-01-01' AND last_donation_date < '2021-01-01' AND NOT EXISTS (SELECT 1 FROM Donors d2 WHERE d2.donor_name = Donors.donor_name AND d2.last_donation_date > '2020-12-31');",
+      "pred": "SELECT COUNT(DISTINCT id) FROM Donors WHERE first_donation_date BETWEEN '2020-01-01' AND '2020-12-31' AND last_donation_date = '2020-12-31'",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "Show the innovation progress for chemical 103 over time, including its innovation score and ranking among other chemicals?",
+      "group": "hard",
+      "gold": "SELECT innovation_score, RANK() OVER (PARTITION BY measurement_date ORDER BY innovation_score DESC) as innovation_rank FROM innovation_scores WHERE chemical_id = 103",
+      "pred": "SELECT \n    innovation_score,\n    measurement_date,\n    RANK() OVER (ORDER BY innovation_score DESC) AS ranking,\n    DENSE_RANK() OVER (ORDER BY innovation_score DESC) AS dense_rank,\n    PERCENT_RANK() OVER (ORDER BY innovation_score DESC) AS percent_rank\nFROM \n    innovation_scores\nWHERE \n    chemical_id = 103",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "Find the top 3 contributors with the lowest recycling rate in the 'waste_contributors' table.",
+      "group": "hard",
+      "gold": "SELECT contributor FROM waste_contributors WHERE recycling_rate IN (SELECT MIN(recycling_rate) FROM waste_contributors) LIMIT 3;",
+      "pred": "SELECT contributor, recycling_rate\nFROM waste_contributors\nORDER BY recycling_rate\nLIMIT 3",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "Which defense contracts have the highest total value, and what are their respective values?",
+      "group": "hard",
+      "gold": "SELECT Contract_Name, Value FROM (SELECT Contract_Name, Value, ROW_NUMBER() OVER (ORDER BY Value DESC) as Rank FROM Defense_Contracts) as Ranked_Contracts WHERE Rank <= 3;",
+      "pred": "SELECT Contract_Name, Value FROM Defense_Contracts ORDER BY Value DESC LIMIT 1",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the ranking of national security measures for Russia based on the publication date?",
+      "group": "hard",
+      "gold": "SELECT title, description, agency, date, ROW_NUMBER() OVER (PARTITION BY agency ORDER BY date DESC) as ranking FROM national_security WHERE agency = 'Russian Government';",
+      "pred": "SELECT id, title, description, agency, date FROM national_security WHERE agency = 'Russian Government' ORDER BY date",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the average number of views for Korean and Japanese movies?",
+      "group": "hard",
+      "gold": "SELECT AVG(views) FROM movies WHERE country = 'South Korea' UNION SELECT AVG(views) FROM movies WHERE country = 'Japan';",
+      "pred": "SELECT AVG(views) FROM movies WHERE country IN ('South Korea', 'Japan')",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the average age of patients who received therapy in 'clinic_a' and 'clinic_b'?",
+      "group": "hard",
+      "gold": "SELECT AVG(age) FROM (SELECT age FROM clinic_a WHERE therapy_received = true UNION ALL SELECT age FROM clinic_b WHERE therapy_received = true) AS combined_clinics;",
+      "pred": "SELECT AVG(age) FROM clinic_a WHERE therapy_received = TRUE UNION SELECT AVG(age) FROM clinic_b WHERE therapy_received = TRUE",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "How many cases did attorney 'Jane Doe' handle in total?",
+      "group": "hard",
+      "gold": "SELECT COUNT(*) as TotalCases FROM Cases WHERE AttorneyID = (SELECT AttorneyID FROM Attorneys WHERE Name = 'Jane Doe');",
+      "pred": "SELECT COUNT(*) FROM Cases WHERE AttorneyID = 2",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the percentage of diverse individuals in the workforce for companies with headquarters in 'Indonesia' and 'Argentina'?",
+      "group": "hard",
+      "gold": "SELECT d.company_id, ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM diversity WHERE company_id = d.company_id), 2) as percentage FROM diversity d WHERE (SELECT country FROM company WHERE id = d.company_id) IN ('Indonesia', 'Argentina') GROUP BY d.company_id;",
+      "pred": "SELECT \n    COALESCE(SUM(CASE WHEN country = 'Indonesia' THEN 1 ELSE 0 END), 0) / \n    COALESCE(SUM(CASE WHEN country = 'Indonesia' THEN 1 ELSE 0 END) + \n    COALESCE(SUM(CASE WHEN country = 'Argentina' THEN 1 ELSE 0 END), 0)) * 100 AS \"Indonesia\" , \n    COALESCE(SUM(CASE WHEN country = 'Argentina' THEN 1 ELSE 0 END) / \n    COALESCE(SUM(CASE WHEN country = 'Argentina' THEN 1 ELSE 0 END) + \n    COALESCE(SUM(CASE WHEN country = 'Indonesia' THEN 1 ELSE 0 END), 0)) * 100 AS \"Argentina\"",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "Calculate the average goals conceded per game for the top 5 teams in the English Premier League",
+      "group": "hard",
+      "gold": "SELECT AVG(goals_conceded/games_played) FROM (SELECT * FROM teams ORDER BY goals_conceded ASC LIMIT 5) AS top_five_teams;",
+      "pred": "SELECT AVG(goals_conceded / games_played) AS average_goals_conceded FROM teams WHERE league = 'English Premier League' ORDER BY goals_conceded DESC LIMIT 5",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Find the post with the third highest number of likes in the 'sports' category.",
+      "group": "hard",
+      "gold": "SELECT * FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY category ORDER BY likes DESC) as rn FROM posts) t WHERE t.rn = 3 AND t.category = 'sports';",
+      "pred": "SELECT * FROM posts WHERE category = 'sports' AND likes = (SELECT MAX(likes) - 2 FROM posts WHERE category = 'sports')",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the name of the factory with the lowest number of fair trade certified products?",
+      "group": "hard",
+      "gold": "SELECT Factories.name FROM Factories INNER JOIN (SELECT factory_id, COUNT(*) as product_count FROM Factory_Products WHERE is_fair_trade_certified = true GROUP BY factory_id) AS Subquery ON Factories.id = Subquery.factory_id ORDER BY Subquery.product_count ASC LIMIT 1;",
+      "pred": "SELECT T2.name FROM Factory_Products AS T1 INNER JOIN Factories AS T2 ON T1.factory_id = T2.id GROUP BY T2.id ORDER BY COUNT(T1.id) LIMIT 1",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "List faculty diversity metrics including the number of female, male, and non-binary faculty members in the Mathematics department",
+      "group": "hard",
+      "gold": "SELECT f.gender, COUNT(*) as num_faculty FROM Faculty f WHERE f.department_id = (SELECT id FROM Department WHERE name = 'Mathematics') GROUP BY f.gender;",
+      "pred": "SELECT COUNT(CASE WHEN T1.name = 'Female' THEN T1.id END) AS female_count, \n       COUNT(CASE WHEN T1.name = 'Male' THEN T1.id END) AS male_count, \n       COUNT(CASE WHEN T1.name = 'Non-binary' THEN T1.id END) AS non_binary_count \nFROM Faculty T1 \nJOIN Department T2 ON T1.department_id = T2.id \nWHERE T2.name = 'Mathematics'",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the average age of traditional dances per country?",
+      "group": "hard",
+      "gold": "SELECT Context.CountryName, AVG(Dances.DanceAge) AS AvgDanceAge FROM (SELECT * FROM Countries WHERE Continent = 'Americas' OR Continent = 'Africa' OR Continent = 'Asia') AS Context INNER JOIN Dances ON Context.CountryID = Dances.CountryID GROUP BY Context.CountryName;",
+      "pred": "SELECT AVG(DanceAge) AS AverageDanceAge, CountryName FROM Dances GROUP BY CountryID",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "How many viewers in Canada watched TV shows with a rating above 8.5 in 2022?",
+      "group": "hard",
+      "gold": "SELECT COUNT(*) FROM (SELECT * FROM TV_Shows WHERE region = 'Canada' AND year = 2022 AND rating > 8.5) AS high_rated_shows;",
+      "pred": "SELECT viewers FROM TV_Shows WHERE region = 'Canada' AND year = 2022 AND rating > 8.5",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "List the titles and filing dates of patents owned by GenTech.",
+      "group": "hard",
+      "gold": "SELECT title, filing_date FROM patent WHERE company_id IN (SELECT id FROM company WHERE name = 'GenTech')",
+      "pred": "SELECT title, filing_date FROM patent WHERE company_id = 1",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Calculate the year-over-year revenue growth for each restaurant.",
+      "group": "hard",
+      "gold": "SELECT restaurant_name, (revenue - LAG(revenue) OVER (PARTITION BY restaurant_name ORDER BY year)) / ABS(LAG(revenue) OVER (PARTITION BY restaurant_name ORDER BY year)) as revenue_growth FROM restaurants;",
+      "pred": "SELECT restaurant_name, (revenue - LAG(revenue) OVER (ORDER BY year)) AS year_over_year_growth FROM restaurants",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the total revenue for each route type, by day?",
+      "group": "hard",
+      "gold": "SELECT Routes.RouteType, PassengerCounts.Date, SUM(Fares.Fare * PassengerCounts.PassengerCount) as daily_revenue FROM Routes INNER JOIN Fares ON Routes.RouteID = Fares.RouteID INNER JOIN PassengerCounts ON Routes.RouteID = PassengerCounts.RouteID GROUP BY Routes.RouteType, PassengerCounts.Date;",
+      "pred": "SELECT \n    RouteType, \n    Date, \n    SUM(Fare * PassengerCount) AS TotalRevenue\nFROM \n    PassengerCounts\nJOIN \n    Fares ON PassengerCounts.RouteID = Fares.RouteID\nGROUP BY \n    RouteType, \n    Date",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "How many vendors offer gluten-free options in the downtown area?",
+      "group": "hard",
+      "gold": "SELECT COUNT(*) FROM MenuItems WHERE VendorID IN (SELECT VendorID FROM VendorLocation WHERE Location = 'Downtown') AND GlutenFree = 'Yes';",
+      "pred": "SELECT COUNT(DISTINCT VendorID) FROM VendorLocation WHERE Location = 'Downtown' AND VendorID IN (SELECT VendorID FROM MenuItems WHERE GlutenFree = 'Yes')",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the average age of visitors who attended family workshops?",
+      "group": "hard",
+      "gold": "SELECT AVG(age) FROM attendees WHERE event_id IN (SELECT id FROM events WHERE type = 'Workshop');",
+      "pred": "SELECT AVG(age) FROM attendees WHERE event_id IN (SELECT id FROM events WHERE type = 'Workshop') AND event_id IN (SELECT id FROM events WHERE name LIKE 'Family Workshop%'",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "Find the ratio of community health workers to mental health professionals in each region.",
+      "group": "hard",
+      "gold": "SELECT Region, AVG(CommunityHealthWorkerCount / MentalHealthProfessionalCount) AS Ratio FROM (SELECT Region, SUM(CASE WHEN WorkerType = 'MentalHealthProfessional' THEN Count ELSE 0 END) AS MentalHealthProfessionalCount, SUM(CASE WHEN WorkerType = 'CommunityHealthWorker' THEN Count ELSE 0 END) AS CommunityHealthWorkerCount FROM HealthWorkers GROUP BY Region) AS HealthWorkerCounts GROUP BY Region;",
+      "pred": "SELECT Region, (Count AS COUNT) / SUM(Count) AS Ratio \nFROM HealthWorkers \nGROUP BY Region",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "List all suppliers from the Asia-Pacific region who have supplied materials to ManufacturerC",
+      "group": "hard",
+      "gold": "SELECT s.supplier_name FROM Suppliers s INNER JOIN Supplies sp ON s.supplier_id = sp.supplier_id INNER JOIN Manufacturers m ON sp.manufacturer_id = m.manufacturer_id WHERE m.region = 'North America' AND m.manufacturer_name = 'ManufacturerC' AND s.region = 'Asia-Pacific';",
+      "pred": "SELECT T1.supplier_name FROM Suppliers AS T1 INNER JOIN Supplies AS T2 ON T1.supplier_id = T2.supplier_id INNER JOIN Manufacturers AS T3 ON T2.manufacturer_id = T3.manufacturer_id WHERE T1.region = 'Asia-Pacific' AND T3.region = 'North America'",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the total number of articles written by each author in each region?",
+      "group": "hard",
+      "gold": "SELECT authors.name, regions.name, COUNT(articles.id) FROM authors INNER JOIN articles ON authors.id = articles.author_id INNER JOIN regions ON regions.id = articles.region_id GROUP BY authors.name, regions.name;",
+      "pred": "SELECT author_id, region_id, COUNT(*) FROM articles GROUP BY author_id, region_id",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "Identify the number of IoT devices in each country and the total number of devices.",
+      "group": "hard",
+      "gold": "SELECT country, COUNT(*) AS device_count FROM device_country GROUP BY country UNION SELECT 'Total' AS country, COUNT(*) FROM device_country;",
+      "pred": "SELECT country, COUNT(device_id) AS num_devices, COUNT(device_id) + SUM(CASE WHEN device_type = 'Soil Sensor' THEN 1 ELSE 0 END) + SUM(CASE WHEN device_type = 'Temperature Sensor' THEN 1 ELSE 0 END) + SUM(CASE WHEN device_type = 'Humidity Sensor' THEN 1 ELSE 0 END) + SUM(CASE WHEN device_type = 'Precision Sprayer' THEN 1 ELSE 0 END) AS total_devices FROM device_country GROUP BY country",
+      "valid": false,
+      "correct": false
+    },
+    {
+      "question": "Which species have a population growth rate higher than the average for protected areas?",
+      "group": "hard",
+      "gold": "SELECT s.name, s.growth_rate FROM species s INNER JOIN protected_areas pa ON s.protected_area_id = pa.id GROUP BY s.name, s.growth_rate HAVING s.growth_rate > (SELECT AVG(s.growth_rate) FROM species s INNER JOIN protected_areas pa ON s.protected_area_id = pa.id);",
+      "pred": "SELECT s.* \nFROM species s \nJOIN protected_areas pa ON s.protected_area_id = pa.id \nWHERE s.growth_rate > (SELECT AVG(growth_rate) FROM species WHERE protected_area_id IN (SELECT id FROM protected_areas))",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What are the names of the vessels with the highest average speed that arrived in Busan?",
+      "group": "hard",
+      "gold": "SELECT VesselName FROM (SELECT VesselName, ROW_NUMBER() OVER (ORDER BY AverageSpeed DESC) AS rn FROM VesselArrivals WHERE ArrivalPort = 'Busan') t WHERE rn = 1;",
+      "pred": "SELECT VesselName FROM VesselArrivals WHERE ArrivalPort = 'Busan' ORDER BY AverageSpeed DESC LIMIT 1",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the total amount of research grants awarded to the Physics department in 2021 and 2022?",
+      "group": "hard",
+      "gold": "SELECT SUM(grant_amount) as total_grant_amount FROM research_grants WHERE department_id = (SELECT id FROM departments WHERE department_name = 'Physics') AND grant_year IN (2021, 2022);",
+      "pred": "SELECT SUM(grant_amount) FROM research_grants WHERE department_id = 1 AND grant_year IN (2021, 2022)",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the average duration of criminal trials for Indigenous defendants compared to non-Indigenous defendants in Canada and New Zealand?",
+      "group": "hard",
+      "gold": "SELECT AVG(days_to_completion) AS avg_duration FROM canada_criminal_trials WHERE defendant_type = 'Indigenous' UNION ALL SELECT AVG(days_to_completion) AS avg_duration FROM canada_criminal_trials WHERE defendant_type = 'Non-Indigenous' UNION ALL SELECT AVG(days_to_completion) AS avg_duration FROM nz_criminal_trials WHERE defendant_type = 'Indigenous' UNION ALL SELECT AVG(days_to_completion) AS avg_duration FROM nz_criminal_trials WHERE defendant_type = 'Non-Indigenous';",
+      "pred": "SELECT AVG(days_to_completion) AS avg_days_indigenous, AVG(days_to_completion) AS avg_days_non_indigenous \nFROM canada_criminal_trials \nUNION ALL \nSELECT AVG(days_to_completion) AS avg_days_indigenous, AVG(days_to_completion) AS avg_days_non_indigenous \nFROM nz_criminal_trials",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "Calculate the moving average of chemical waste production for each facility, for the last 6 months.",
+      "group": "hard",
+      "gold": "SELECT facility_id, AVG(waste_amount) OVER (PARTITION BY facility_id ORDER BY date ROWS BETWEEN 5 PRECEDING AND CURRENT ROW) as moving_average FROM facility_waste;",
+      "pred": "SELECT facility_id, AVG(waste_amount) AS moving_average \nFROM facility_waste \nWHERE date >= DATE('now', '-6 months') \nGROUP BY facility_id",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the difference between the average satisfaction score of models trained on dataset D and dataset C, for each continent?",
+      "group": "hard",
+      "gold": "SELECT continent, AVG(m.satisfaction) - (SELECT AVG(satisfaction) FROM models m2 WHERE m.continent = m2.continent AND m2.dataset = 'datasetC') FROM models m WHERE m.dataset = 'datasetD' GROUP BY continent;",
+      "pred": "SELECT continent, AVG(CASE WHEN dataset = 'datasetD' THEN satisfaction ELSE 0 END) - AVG(CASE WHEN dataset = 'datasetC' THEN satisfaction ELSE 0 END) AS avg_diff FROM models GROUP BY continent",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the percentage of crop yield by crop in 'crop_distribution' table?",
+      "group": "hard",
+      "gold": "SELECT crop, ROUND(100.0 * yield / SUM(yield) OVER (), 2) as yield_percentage FROM crop_distribution;",
+      "pred": "SELECT \n  crop, \n  SUM(yield) / (SELECT SUM(yield) FROM crop_distribution) * 100 AS percentage \nFROM \n  crop_distribution \nGROUP BY \n  crop",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the percentage of patients diagnosed with Measles who have been vaccinated in each state?",
+      "group": "hard",
+      "gold": "SELECT State, (COUNT(*) * 100.0 / (SELECT COUNT(*) FROM Patients WHERE Disease = 'Measles' AND State = Patients.State)) AS Percentage FROM Patients WHERE Vaccinated = 'Yes' GROUP BY State;",
+      "pred": "SELECT State, COUNT(CASE WHEN Disease = 'Measles' THEN 1 ELSE NULL END) / COUNT(*), \n       (COUNT(CASE WHEN Disease = 'Measles' AND Vaccinated = 'Yes' THEN 1 ELSE NULL END) / \n        COUNT(CASE WHEN Disease = 'Measles' THEN 1 ELSE NULL END)) * 100 \nFROM Patients \nGROUP BY State",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the total number of patients treated with medication and therapy in each country?",
+      "group": "hard",
+      "gold": "SELECT countries.country, COUNT(DISTINCT patients.patient_id) FROM patients JOIN medications ON patients.patient_id = medications.patient_id JOIN therapy_sessions ON patients.patient_id = therapy_sessions.patient_id JOIN (SELECT DISTINCT country FROM patients) AS countries ON patients.country = countries.country GROUP BY countries.country;",
+      "pred": "SELECT country, COUNT(*) \nFROM patients \nWHERE patient_id IN (SELECT patient_id FROM medications) \nUNION \nSELECT country, COUNT(*) \nFROM patients \nWHERE patient_id IN (SELECT patient_id FROM therapy_sessions) \nGROUP BY country",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the maximum total production, in metric tons, of any crop type in the 'urban_crops' table?",
+      "group": "hard",
+      "gold": "SELECT MAX(production_mt) as max_production_mt FROM (SELECT crop_name, SUM(yield_mt_ha * area_ha * 0.01) as production_mt FROM urban_crops GROUP BY crop_name) as subquery;",
+      "pred": "SELECT MAX(yield_mt_ha) FROM urban_crops",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the name and total donation for the bottom 2 donors, ordered by total donation in ascending order?",
+      "group": "hard",
+      "gold": "SELECT name, total_donation FROM (SELECT name, total_donation, ROW_NUMBER() OVER (ORDER BY total_donation ASC) as rank FROM donors) as subquery WHERE rank <= 2;",
+      "pred": "SELECT name, total_donation FROM donors ORDER BY total_donation ASC LIMIT 2",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "What is the monthly data usage for the top 5 subscribers in the 'west' region, ordered by usage in descending order?",
+      "group": "hard",
+      "gold": "SELECT subscriber_id, data_usage FROM (SELECT subscriber_id, data_usage, ROW_NUMBER() OVER (PARTITION BY region ORDER BY data_usage DESC) as rn FROM subscribers WHERE region = 'west') subquery WHERE rn <= 5 ORDER BY data_usage DESC;",
+      "pred": "SELECT data_usage FROM subscribers WHERE region = 'west' ORDER BY data_usage DESC LIMIT 5",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "How many events have more attendees than the average number of attendees for all events?",
+      "group": "hard",
+      "gold": "SELECT COUNT(*) FROM Events WHERE num_attendees > (SELECT AVG(num_attendees) FROM Events);",
+      "pred": "SELECT COUNT(*) FROM Events WHERE num_attendees > (SELECT AVG(num_attendees) FROM Events)",
+      "valid": true,
+      "correct": true
+    },
+    {
+      "question": "Which military technologies have been updated in the past year, and what were the previous specifications?",
+      "group": "hard",
+      "gold": "SELECT a.tech, a.specs as previous_specs, b.specs as updated_specs FROM military_tech a INNER JOIN military_tech b ON a.tech = b.tech WHERE a.update_date = (SELECT MAX(update_date) FROM military_tech c WHERE c.tech = a.tech AND c.update_date < b.update_date);",
+      "pred": "SELECT tech, specs, update_date, specs AS previous_specs \nFROM military_tech \nWHERE update_date > DATE('now', '-1 year')",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "How many healthcare services are available in each region, and what is their ranking based on availability?",
+      "group": "hard",
+      "gold": "SELECT Region, Service, ROW_NUMBER() OVER (PARTITION BY Region ORDER BY Service) AS Rank FROM HealthcareServices;",
+      "pred": "SELECT Region, COUNT(Service) AS ServiceCount, DENSE_RANK() OVER (ORDER BY COUNT(Service) DESC) AS ServiceRank FROM HealthcareServices GROUP BY Region",
+      "valid": true,
+      "correct": false
+    },
+    {
+      "question": "What is the percentage of players who prefer fighting games?",
+      "group": "hard",
+      "gold": "SELECT (COUNT(*) * 100.0 / (SELECT COUNT(*) FROM Players)) FROM PlayerGamePreferences WHERE GamePreference = 'fighting';",
+      "pred": "SELECT CAST(SUM(CASE WHEN GamePreference = 'fighting' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(PlayerID) FROM PlayerGamePreferences",
+      "valid": true,
+      "correct": true
+    }
+  ]
+}

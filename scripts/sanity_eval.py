@@ -1,6 +1,6 @@
 from llmops.evaluation.run_eval import evaluate
 
-N = 150
+N = None
 
 oracle = lambda ex: ex["sql"]       # returns the gold answer -> should score ~100%
 broken = lambda ex: "SELECT 1"      # nonsense -> should score ~0%
