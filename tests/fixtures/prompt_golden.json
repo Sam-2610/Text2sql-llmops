@@ -1,0 +1,17 @@
+[
+  {
+    "context": "CREATE TABLE public_facilities (name TEXT, state TEXT, budget_allocation INT); INSERT INTO public_facilities (name, state, budget_allocation) VALUES ('Facility A', 'California', 600000), ('Facility B', 'California', 550000), ('Facility C', 'California', 500000);",
+    "question": "What are the budget allocations for the top 2 most expensive public facilities in the state of California?",
+    "expected": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 30 Nov 2026\n\nYou are an expert in SQLite. Given a database schema, write one SQLite query that answers the question. Output only the SQL query.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nSchema:\nCREATE TABLE public_facilities (name TEXT, state TEXT, budget_allocation INT); INSERT INTO public_facilities (name, state, budget_allocation) VALUES ('Facility A', 'California', 600000), ('Facility B', 'California', 550000), ('Facility C', 'California', 500000);\n\nQuestion: What are the budget allocations for the top 2 most expensive public facilities in the state of California?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+  },
+  {
+    "context": "CREATE TABLE PORTS (ID INT, PortName VARCHAR(30)); CREATE TABLE CARGO_HANDLING (ID INT, PortID INT, CargoType VARCHAR(10), Weight INT); INSERT INTO PORTS (ID, PortName) VALUES (1, 'PortA'), (2, 'PortB'), (3, 'PortC'); INSERT INTO CARGO_HANDLING (ID, PortID, CargoType, Weight) VALUES (1, 1, 'Fruit', 100), (2, 1, 'Fruit', 200), (3, 2, 'Fruit', 300);",
+    "question": "List the ports with their total cargo weight for 'Fruit' type from the 'CARGO_HANDLING' table.",
+    "expected": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 30 Nov 2026\n\nYou are an expert in SQLite. Given a database schema, write one SQLite query that answers the question. Output only the SQL query.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nSchema:\nCREATE TABLE PORTS (ID INT, PortName VARCHAR(30)); CREATE TABLE CARGO_HANDLING (ID INT, PortID INT, CargoType VARCHAR(10), Weight INT); INSERT INTO PORTS (ID, PortName) VALUES (1, 'PortA'), (2, 'PortB'), (3, 'PortC'); INSERT INTO CARGO_HANDLING (ID, PortID, CargoType, Weight) VALUES (1, 1, 'Fruit', 100), (2, 1, 'Fruit', 200), (3, 2, 'Fruit', 300);\n\nQuestion: List the ports with their total cargo weight for 'Fruit' type from the 'CARGO_HANDLING' table.<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+  },
+  {
+    "context": "CREATE TABLE Spacecraft (id INT, name VARCHAR(30), mass FLOAT); INSERT INTO Spacecraft (id, name, mass) VALUES (1, 'Nebula', 20000.0); INSERT INTO Spacecraft (id, name, mass) VALUES (2, 'Pulsar', 18000.0);",
+    "question": "What is the name of the spacecraft with the highest mass?",
+    "expected": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 30 Nov 2026\n\nYou are an expert in SQLite. Given a database schema, write one SQLite query that answers the question. Output only the SQL query.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nSchema:\nCREATE TABLE Spacecraft (id INT, name VARCHAR(30), mass FLOAT); INSERT INTO Spacecraft (id, name, mass) VALUES (1, 'Nebula', 20000.0); INSERT INTO Spacecraft (id, name, mass) VALUES (2, 'Pulsar', 18000.0);\n\nQuestion: What is the name of the spacecraft with the highest mass?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+  }
+]
