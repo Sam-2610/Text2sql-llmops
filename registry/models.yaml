@@ -1,0 +1,13 @@
+models:
+  - name: text2sql-q4_k_m
+    status: candidate # candidate -> production, after the deployment test passes
+    hf_repo: Sam-2610/Llama-3.2-3B-Text2SQL-GGUF
+    hf_revision: d7693dfd267cacab67d220ea3f45ef13c1398065
+    file: text2sql-q4_k_m.gguf
+    sha256: b19060933001b8703a1761afe230aa4419a1b4f153706fdb55a1c4e1a3ae1d90
+    eval:
+      mlflow_run: gguf-q4_k_m
+      eval_version: local_v2
+      execution_accuracy: 0.6667
+      valid_sql_rate: 0.98
+    latency_laptop_8_threads_s: { p50: 5.82, p95: 14.35 }

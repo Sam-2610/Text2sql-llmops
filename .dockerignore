@@ -1,0 +1,12 @@
+llmops/
+.venv/
+.git/
+mlruns/
+mlflow.db
+models/
+data/
+tests/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
