@@ -1,9 +1,9 @@
-llmops/
-.venv/
+/llmops/
+/.venv/
 .env
 mlflow.db
 mlruns/
+/models/
 __pycache__/
 *.egg-info/
 .pytest_cache/
-models/
