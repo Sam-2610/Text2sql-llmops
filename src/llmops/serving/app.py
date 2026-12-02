@@ -2,8 +2,11 @@ import json
 import threading
 import time
 import uuid
+from types import SimpleNamespace
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request, Response
+from prometheus_client import (CONTENT_TYPE_LATEST, CollectorRegistry, Counter, Gauge,
+                               Histogram, generate_latest)
 from pydantic import BaseModel, Field
 
 from llmops.config import Settings, load_settings
@@ -30,35 +33,80 @@ class GenerateResponse(BaseModel):
     artifact: str
 
 
+def build_metrics(artifact: str) -> SimpleNamespace:
+    reg = CollectorRegistry()   # one registry per app, so tests can create many apps
+    m = SimpleNamespace(
+        registry=reg,
+        http=Counter("t2s_http_requests_total", "HTTP requests",
+                     ["path", "status"], registry=reg),
+        latency=Histogram("t2s_request_seconds", "Request time: queue plus generation",
+                          buckets=(1, 2, 4, 6, 8, 10, 15, 20, 30, 60), registry=reg),
+        queue=Histogram("t2s_queue_seconds", "Time spent waiting for the model",
+                        buckets=(0.01, 0.1, 0.5, 1, 2, 5, 10, 30, 60), registry=reg),
+        prompt_tokens=Histogram("t2s_prompt_tokens", "Prompt length in tokens",
+                                buckets=(64, 128, 256, 512, 1024, 1536, 2048), registry=reg),
+        completion_tokens=Histogram("t2s_completion_tokens", "Answer length in tokens",
+                                    buckets=(8, 16, 32, 64, 128, 200), registry=reg),
+        sql=Counter("t2s_sql_total", "Generated SQL by whether it runs",
+                    ["executes"], registry=reg),
+        in_flight=Gauge("t2s_in_flight_requests", "Requests currently being handled",
+                        registry=reg),
+        info=Gauge("t2s_model_info", "Which model artifact is serving",
+                   ["artifact"], registry=reg),
+    )
+    m.info.labels(artifact=artifact).set(1)
+    return m
+
+
 def create_app(backend: Backend | None = None, settings: Settings | None = None) -> FastAPI:
     settings = settings or load_settings()
     cfg = settings.serving
     backend = backend or make_backend(cfg)
+    metrics = build_metrics(cfg.artifact)
     lock = threading.Lock()          # one llama.cpp generation at a time
     app = FastAPI(title="text2sql-llmops")
+
+    @app.middleware("http")
+    async def count_requests(request: Request, call_next):
+        response = await call_next(request)
+        route = request.scope.get("route")
+        path = route.path if route else "unmatched"   # fixed label values: no explosion
+        metrics.http.labels(path=path, status=str(response.status_code)).inc()
+        return response
 
     @app.get("/health")
     def health():
         return {"status": "ok", "backend": cfg.backend, "artifact": cfg.artifact}
+
+    @app.get("/metrics", include_in_schema=False)
+    def metrics_endpoint():
+        return Response(generate_latest(metrics.registry), media_type=CONTENT_TYPE_LATEST)
 
     @app.post("/generate", response_model=GenerateResponse)
     def generate(req: GenerateRequest):
         request_id = uuid.uuid4().hex[:12]
         prompt = build_prompt(req.context, req.question)
 
-        t0 = time.perf_counter()
-        try:
-            with lock:
-                t1 = time.perf_counter()
-                result = backend.complete(prompt, cfg.max_new_tokens)
-        except PromptTooLong:
-            raise HTTPException(status_code=413,
-                                detail="schema + question too long for the context window")
-        t2 = time.perf_counter()
+        with metrics.in_flight.track_inprogress():
+            t0 = time.perf_counter()
+            try:
+                with lock:
+                    t1 = time.perf_counter()
+                    result = backend.complete(prompt, cfg.max_new_tokens)
+            except PromptTooLong:
+                raise HTTPException(status_code=413,
+                                    detail="schema + question too long for the context window")
+            t2 = time.perf_counter()
 
         sql = extract_sql(result.text)
         executes = bool(sql) and run_sql(req.context, sql).valid
         latency_ms = int((t2 - t0) * 1000)
+
+        metrics.latency.observe(t2 - t0)
+        metrics.queue.observe(t1 - t0)
+        metrics.prompt_tokens.observe(result.prompt_tokens)
+        metrics.completion_tokens.observe(result.completion_tokens)
+        metrics.sql.labels(executes=str(executes).lower()).inc()
 
         # sizes and timings only: schemas and questions may contain sensitive data
         log.info(json.dumps({

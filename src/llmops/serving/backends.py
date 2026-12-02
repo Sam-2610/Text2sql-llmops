@@ -1,7 +1,9 @@
 import re
+import random
+import time
 from dataclasses import dataclass
 from typing import Protocol
-
+import os
 from llmops.config import ServingConfig
 
 
@@ -21,12 +23,19 @@ class Backend(Protocol):
 
 
 class StubBackend:
-    """Fake model for tests and for machines that can't run llama.cpp.
-    Returns a valid query against the first table in the schema."""
+    """Fake model for tests and demos. delay_s simulates slowness; bad_rate is the
+    fraction of answers that are broken SQL (fault injection for monitoring demos)."""
+
+    def __init__(self, delay_s: float = 0.0, bad_rate: float = 0.0):
+        self.delay_s, self.bad_rate = delay_s, bad_rate
 
     def complete(self, prompt: str, max_tokens: int) -> Completion:
+        if self.delay_s:
+            time.sleep(self.delay_s)
         m = re.search(r"CREATE TABLE\s+(\w+)", prompt, re.I)
         sql = f"SELECT COUNT(*) FROM {m.group(1)};" if m else "SELECT 1;"
+        if random.random() < self.bad_rate:
+            sql = "SELEC broken FROM"
         return Completion(sql, len(prompt) // 4, len(sql) // 4)
 
 
@@ -55,10 +64,10 @@ class LlamaCppBackend:
         )
         return Completion(text, prompt_tokens, completion_tokens)
 
-
 def make_backend(cfg: ServingConfig) -> Backend:
     if cfg.backend == "llamacpp":
         return LlamaCppBackend(cfg.gguf_path, cfg.n_ctx, cfg.n_threads)
     if cfg.backend == "stub":
-        return StubBackend()
+        return StubBackend(float(os.getenv("LLMOPS_STUB_DELAY_S", "0")),
+                           float(os.getenv("LLMOPS_STUB_BAD_RATE", "0")))
     raise ValueError(f"unknown backend: {cfg.backend!r}")

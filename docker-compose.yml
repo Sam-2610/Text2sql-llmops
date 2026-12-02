@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    image: text2sql-llmops:dev
+    ports: ["8000:8000"]
+    environment:
+      LLMOPS_BACKEND: ${LLMOPS_BACKEND:-stub}
+      LLMOPS_ARTIFACT: ${LLMOPS_ARTIFACT:-stub}
+      LLMOPS_N_THREADS: "2"
+      LLMOPS_STUB_DELAY_S: ${LLMOPS_STUB_DELAY_S:-0}
+      LLMOPS_STUB_BAD_RATE: ${LLMOPS_STUB_BAD_RATE:-0}
+    cpus: 2
+    mem_limit: 4g
+    volumes:
+      - text2sql-models:/models
+
+  prometheus:
+    image: prom/prometheus:v3.0.0
+    ports: ["9090:9090"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    ports: ["3000:3000"]
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+
+volumes:
+  text2sql-models:

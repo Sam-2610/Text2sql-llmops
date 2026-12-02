@@ -51,3 +51,18 @@ def test_prompt_too_long_returns_413():
 
     r = client(TooLong()).post("/generate", json={"context": CTX, "question": "q"})
     assert r.status_code == 413
+
+def test_metrics_endpoint_counts_requests():
+    c = client()
+    c.post("/generate", json={"context": CTX, "question": "How many rows?"})
+    c.post("/generate", json={"context": CTX, "question": ""})       # rejected: 422
+    text = c.get("/metrics").text
+    assert 'path="/generate",status="200"' in text
+    assert 'path="/generate",status="422"' in text
+    assert 't2s_sql_total{executes="true"} 1.0' in text
+
+
+def test_stub_can_inject_bad_sql():
+    body = client(StubBackend(bad_rate=1.0)).post(
+        "/generate", json={"context": CTX, "question": "q"}).json()
+    assert body["executes"] is False

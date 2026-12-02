@@ -1,0 +1,26 @@
+groups:
+  - name: text2sql
+    rules:
+      - alert: ApiDown
+        expr: up{job="text2sql-api"} == 0
+        for: 1m
+        annotations:
+          summary: "The API has not been scrapeable for 1 minute"
+
+      - alert: ServerErrors
+        expr: sum(rate(t2s_http_requests_total{status=~"5.."}[5m])) > 0
+        for: 2m
+        annotations:
+          summary: "The API is returning 5xx errors"
+
+      - alert: HighLatencyP95
+        expr: histogram_quantile(0.95, sum(rate(t2s_request_seconds_bucket[5m])) by (le)) > 20
+        for: 5m
+        annotations:
+          summary: "p95 latency above 20 s for 5 minutes"
+
+      - alert: LowValidSqlRate
+        expr: sum(rate(t2s_sql_total{executes="true"}[5m])) / sum(rate(t2s_sql_total[5m])) < 0.90
+        for: 3m
+        annotations:
+          summary: "Under 90% of generated SQL runs (benchmark was 98%)"
