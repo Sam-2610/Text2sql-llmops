@@ -1,0 +1,45 @@
+name: eval-gate
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "registry/**"
+      - "src/llmops/prompts.py"
+      - "src/llmops/evaluation/**"
+      - "src/llmops/gate.py"
+      - "data/eval/**"
+      - "configs/config.yaml"
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the serving dependencies
+        run: |
+          pip install --only-binary=llama-cpp-python \
+            --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu \
+            -r requirements-serve.lock
+      - name: Cache the model, keyed on the registry file
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: model-${{ hashFiles('registry/models.yaml') }}
+      - name: Download the pinned model (hash is verified)
+        run: python scripts/fetch_model.py text2sql-q4_k_m models
+      - name: Answer the 150 benchmark questions
+        run: python scripts/gen_gguf.py models/text2sql-q4_k_m.gguf results.json $(nproc)
+      - name: Check the gate
+        run: python scripts/check_gate.py results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: results.json

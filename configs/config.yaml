@@ -16,4 +16,5 @@ serving:
 
 eval:
   num_samples: 150
-  min_execution_accuracy: 0.65 # the CI gate we'll use in step 6
+  min_execution_accuracy: 0.65
+  min_valid_sql_rate: 0.97
