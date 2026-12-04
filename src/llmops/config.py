@@ -26,6 +26,7 @@ class ServingConfig(BaseModel):
     n_ctx: int = 2048
     n_threads: int = 4
     max_new_tokens: int = 200
+    max_pending: int = 4          # requests admitted at once: 1 running + the rest waiting
 
 
 class EvalConfig(BaseModel):

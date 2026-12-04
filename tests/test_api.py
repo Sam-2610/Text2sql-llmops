@@ -66,3 +66,11 @@ def test_stub_can_inject_bad_sql():
     body = client(StubBackend(bad_rate=1.0)).post(
         "/generate", json={"context": CTX, "question": "q"}).json()
     assert body["executes"] is False
+
+def test_overload_returns_429():
+    settings = load_settings()
+    settings.serving.max_pending = 0                      # admit nothing
+    c = TestClient(create_app(StubBackend(), settings))
+    r = c.post("/generate", json={"context": CTX, "question": "q"})
+    assert r.status_code == 429
+    assert r.headers["retry-after"] == "10"

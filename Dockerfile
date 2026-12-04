@@ -7,7 +7,8 @@ WORKDIR /app
 COPY requirements-serve.lock .
 RUN pip install --only-binary=llama-cpp-python \
       --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu \
-      -r requirements-serve.lock
+      -r requirements-serve.lock \
+    && python -c "import prometheus_client; print('Prometheus client installed')"
 # code last: it changes most often
 COPY src ./src
 COPY configs ./configs
