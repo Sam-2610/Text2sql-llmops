@@ -1,8 +1,11 @@
 import json
+import os
 import threading
 import time
 import uuid
+from pathlib import Path
 from types import SimpleNamespace
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request, Response
 from prometheus_client import (CONTENT_TYPE_LATEST, CollectorRegistry, Counter, Gauge,
@@ -33,6 +36,22 @@ class GenerateResponse(BaseModel):
     artifact: str
 
 
+class FeedbackRequest(BaseModel):
+    request_id: str = Field(min_length=1, max_length=32)
+    rating: Literal["up", "down"]
+    corrected_sql: str | None = Field(default=None, max_length=4000)
+
+
+def append_jsonl(path: Path, record: dict, lock: threading.Lock) -> None:
+    try:
+        with lock:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(record) + "\n")
+    except OSError:
+        log.warning("could not write %s", path)   # logging must never break serving
+
+
 def build_metrics(artifact: str) -> SimpleNamespace:
     reg = CollectorRegistry()   # one registry per app, so tests can create many apps
     m = SimpleNamespace(
@@ -49,6 +68,7 @@ def build_metrics(artifact: str) -> SimpleNamespace:
                                     buckets=(8, 16, 32, 64, 128, 200), registry=reg),
         sql=Counter("t2s_sql_total", "Generated SQL by whether it runs",
                     ["executes"], registry=reg),
+        feedback=Counter("t2s_feedback_total", "User feedback", ["rating"], registry=reg),
         in_flight=Gauge("t2s_in_flight_requests", "Requests currently being handled",
                         registry=reg),
         info=Gauge("t2s_model_info", "Which model artifact is serving",
@@ -66,6 +86,8 @@ def create_app(backend: Backend | None = None, settings: Settings | None = None)
     lock = threading.Lock()  
     queue_state = SimpleNamespace(pending=0, guard=threading.Lock())        # one llama.cpp generation at a time
     app = FastAPI(title="text2sql-llmops")
+    data_dir = Path(os.environ.get("LLMOPS_DATA_DIR", "data/runtime"))
+    io_lock = threading.Lock()
 
     @app.middleware("http")
     async def count_requests(request: Request, call_next):
@@ -127,8 +149,21 @@ def create_app(backend: Backend | None = None, settings: Settings | None = None)
             "completion_tokens": result.completion_tokens,
             "context_chars": len(req.context), "question_chars": len(req.question),
         }))
+        append_jsonl(data_dir / "requests.jsonl", {
+            "ts": time.time(), "request_id": request_id, "context": req.context,
+            "question": req.question, "sql": sql, "executes": executes,
+            "latency_ms": latency_ms, "prompt_tokens": result.prompt_tokens,
+            "completion_tokens": result.completion_tokens,
+        }, io_lock)
         return GenerateResponse(
             request_id=request_id, sql=sql, executes=executes, latency_ms=latency_ms,
             prompt_tokens=result.prompt_tokens, completion_tokens=result.completion_tokens,
             artifact=cfg.artifact)
+
+    @app.post("/feedback", status_code=202)
+    def feedback(req: FeedbackRequest):
+        metrics.feedback.labels(rating=req.rating).inc()
+        append_jsonl(data_dir / "feedback.jsonl", {"ts": time.time(), **req.model_dump()}, io_lock)
+        return {"status": "recorded"}
+
     return app

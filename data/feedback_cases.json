@@ -1,0 +1,9 @@
+[
+  {
+    "question": "How many rows?",
+    "context": "CREATE TABLE t(a INT); INSERT INTO t VALUES (1),(2);",
+    "sql": "SELECT COUNT(*) FROM t",
+    "complexity": "user feedback",
+    "group": "feedback"
+  }
+]

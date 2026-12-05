@@ -4,6 +4,7 @@ services:
     image: text2sql-llmops:dev
     ports: ["8000:8000"]
     environment:
+      LLMOPS_DATA_DIR: /data
       LLMOPS_BACKEND: ${LLMOPS_BACKEND:-stub}
       LLMOPS_ARTIFACT: ${LLMOPS_ARTIFACT:-stub}
       LLMOPS_N_THREADS: "2"
@@ -12,6 +13,7 @@ services:
     cpus: 2
     mem_limit: 4g
     volumes:
+      - ./data/runtime:/data
       - text2sql-models:/models
 
   prometheus:

@@ -74,3 +74,18 @@ def test_overload_returns_429():
     r = c.post("/generate", json={"context": CTX, "question": "q"})
     assert r.status_code == 429
     assert r.headers["retry-after"] == "10"
+
+def test_feedback_recorded():
+    c = client()
+    r = c.post("/feedback", json={"request_id": "abc", "rating": "down",
+                                  "corrected_sql": "SELECT 1"})
+    assert r.status_code == 202
+    assert c.post("/feedback", json={"request_id": "abc", "rating": "meh"}).status_code == 422
+    assert 't2s_feedback_total{rating="down"} 1.0' in c.get("/metrics").text
+
+
+def test_generate_writes_request_log(tmp_path):
+    c = client()
+    c.post("/generate", json={"context": CTX, "question": "How many rows?"})
+    lines = (tmp_path / "requests.jsonl").read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 1 and '"executes": true' in lines[0]
