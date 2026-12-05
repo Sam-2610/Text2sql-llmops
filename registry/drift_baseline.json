@@ -1,0 +1,7 @@
+{
+  "n": 100,
+  "executes_rate": 1.0,
+  "median_prompt_tokens": 188.0,
+  "median_question_chars": 82.5,
+  "p95_latency_ms": 0.0
+}
